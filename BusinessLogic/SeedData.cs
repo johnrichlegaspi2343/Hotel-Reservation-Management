@@ -166,7 +166,133 @@ namespace BusinessLogic
                         }
                     }
                 }
+
+                // ---------- DEMO RESERVATIONS (para sa demo) ----------
+                // Naka-base sa petsa NGAYON, kaya i-reset ang database sa araw mismo ng demo.
+                // Guest IDs: 1 Juan, 2 Jose, 3 Mark, 4 Carlo, 5 Miguel, 6 Maria, 7 Ana, 8 Kristine (lahat Santos)
+                if (!db.Reservations.Any())
+                {
+                    DateTime today = DateTime.Today;
+
+                    // 1. NAKA-CHECK-IN, may balance pa (pang-demo ng Billing)
+                    //    Juan Santos, Room 201, kahapon hanggang bukas, 2 guests
+                    Reservation r1 = AddDemoReservation(db, 1, new string[] { "201" }, today.AddDays(-1), 2, 2, "CheckedIn");
+                    AddDemoPayment(db, r1.Id, 1500, "GCash", today.AddDays(-3));
+                    AddDemoCharge(db, r1.Id, "Room Service", 350);
+                    r1.ActualCheckIn = today.AddDays(-1).AddHours(14);
+                    r1.SecurityDeposit = HotelPolicy.SecurityDepositPerRoom;
+
+                    // 2. NAKA-CHECK-IN, aalis NGAYON (pang-demo ng Check-Out)
+                    //    Maria Santos, Room 301, 2 gabi, bayad na ang rooms pero may Extra Bed pa (P500)
+                    Reservation r2 = AddDemoReservation(db, 6, new string[] { "301" }, today.AddDays(-2), 2, 3, "CheckedIn");
+                    AddDemoPayment(db, r2.Id, 2800, "Cash", today.AddDays(-5));
+                    AddDemoPayment(db, r2.Id, 2800, "Card", today.AddDays(-2));
+                    AddDemoCharge(db, r2.Id, "Extra Bed", 500);
+                    r2.ActualCheckIn = today.AddDays(-2).AddHours(14);
+                    r2.SecurityDeposit = HotelPolicy.SecurityDepositPerRoom;
+
+                    // 3. CONFIRMED, darating NGAYON (pang-demo ng Check-In)
+                    //    Jose Santos, Room 202, 2 gabi, 50% downpayment na
+                    Reservation r3 = AddDemoReservation(db, 2, new string[] { "202" }, today, 2, 2, "Confirmed");
+                    AddDemoPayment(db, r3.Id, 1500, "Cash", today.AddDays(-4));
+
+                    // 4. CONFIRMED, darating NGAYON, 2 rooms, bayad na lahat
+                    //    Ana Santos, Room 401 (Family) + 206 (Twin), 1 gabi, 7 guests
+                    Reservation r4 = AddDemoReservation(db, 7, new string[] { "401", "206" }, today, 1, 7, "Confirmed");
+                    AddDemoPayment(db, r4.Id, 5300, "Card", today.AddDays(-7));
+
+                    // 5. CONFIRMED, sa susunod na linggo pa (pang-demo ng libreng Cancel)
+                    //    Mark Santos, Room 501 (Suite), 2 gabi, 50% downpayment na
+                    Reservation r5 = AddDemoReservation(db, 3, new string[] { "501" }, today.AddDays(5), 2, 6, "Confirmed");
+                    AddDemoPayment(db, r5.Id, 5000, "GCash", today.AddDays(-1));
+
+                    // 6. PENDING, wala pang bayad (pang-demo ng Downpayment)
+                    //    Carlo Santos, Room 203, bukas, 2 gabi
+                    AddDemoReservation(db, 4, new string[] { "203" }, today.AddDays(1), 2, 2, "Pending");
+
+                    // 7. PENDING, wala pang bayad
+                    //    Kristine Santos, Room 101 (Single), sa makalawa, 1 gabi
+                    AddDemoReservation(db, 8, new string[] { "101" }, today.AddDays(2), 1, 1, "Pending");
+
+                    // 8. TAPOS NA (Completed), para may laman ang records at stay history
+                    //    Miguel Santos, Room 102, 2 gabi noong nakaraang linggo, bayad lahat
+                    Reservation r8 = AddDemoReservation(db, 5, new string[] { "102" }, today.AddDays(-7), 2, 1, "Completed");
+                    AddDemoPayment(db, r8.Id, 1000, "Cash", today.AddDays(-10));
+                    AddDemoPayment(db, r8.Id, 1000, "Cash", today.AddDays(-5));
+                    r8.ActualCheckIn = today.AddDays(-7).AddHours(14);
+                    r8.ActualCheckOut = today.AddDays(-5).AddHours(11);
+                    r8.SecurityDeposit = HotelPolicy.SecurityDepositPerRoom;
+
+                    db.SaveChanges();
+
+                    // Status ng room para sa araw na ito
+                    SetDemoRoomStatus(db, "201", "Occupied");
+                    SetDemoRoomStatus(db, "301", "Occupied");
+                    SetDemoRoomStatus(db, "202", "Reserved");
+                    SetDemoRoomStatus(db, "401", "Reserved");
+                    SetDemoRoomStatus(db, "206", "Reserved");
+                    db.SaveChanges();
+                }
             }
+        }
+
+        // ===================== DEMO HELPERS =====================
+
+        // Gumagawa ng isang reservation na may 1 o higit pang room
+        private static Reservation AddDemoReservation(AppDBContext db, int guestId, string[] roomNumbers,
+            DateTime checkIn, int nights, int guests, string status)
+        {
+            Reservation reservation = new Reservation();
+            reservation.GuestId = guestId;
+            reservation.CheckInDate = checkIn.Date;
+            reservation.CheckOutDate = checkIn.Date.AddDays(nights);
+            reservation.NumberOfGuests = guests;
+            reservation.Status = status;
+
+            foreach (string roomNumber in roomNumbers)
+            {
+                Room room = db.Rooms.First(r => r.RoomNumber == roomNumber);
+                RoomType type = db.RoomTypes.First(t => t.Id == room.RoomTypeId);
+
+                ReservationRoom rr = new ReservationRoom();
+                rr.RoomId = room.Id;
+                rr.RoomRate = type.Rate;   // rate noong nag-book
+                reservation.Rooms.Add(rr);
+            }
+
+            db.Reservations.Add(reservation);
+            db.SaveChanges();   // para magkaroon ng Id (RES-0001 ...)
+            return reservation;
+        }
+
+        private static void AddDemoPayment(AppDBContext db, int reservationId, decimal amount, string method, DateTime date)
+        {
+            Payment payment = new Payment();
+            payment.ReservationId = reservationId;
+            payment.Amount = amount;
+            payment.PaymentMethod = method;
+            payment.PaymentDate = date.AddHours(10);
+            payment.ProcessedBy = "frontdesk";
+            db.Payments.Add(payment);
+            db.SaveChanges();
+        }
+
+        private static void AddDemoCharge(AppDBContext db, int reservationId, string description, decimal amount)
+        {
+            Charge charge = new Charge();
+            charge.ReservationId = reservationId;
+            charge.Description = description;
+            charge.Amount = amount;
+            charge.DateAdded = DateTime.Now;
+            charge.AddedBy = "frontdesk";
+            db.Charges.Add(charge);
+            db.SaveChanges();
+        }
+
+        private static void SetDemoRoomStatus(AppDBContext db, string roomNumber, string status)
+        {
+            Room room = db.Rooms.First(r => r.RoomNumber == roomNumber);
+            room.Status = status;
         }
     }
 }
