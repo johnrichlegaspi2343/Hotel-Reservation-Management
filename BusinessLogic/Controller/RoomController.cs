@@ -65,6 +65,16 @@ namespace BusinessLogic.Controller
                 throw new Exception("Room type already exists.");
         }
 
+        // Bawal burahin kapag may room na gumagamit (para hindi masira ang rooms at lumang reservations)
+        public void DeleteRoomType(int id)
+        {
+            int count = roomRepo.CountRoomsOfType(id);
+            if (count > 0)
+                throw new Exception("Cannot delete: " + count + " room/s use this room type. Change or delete those rooms first.");
+
+            roomRepo.DeleteRoomType(id);
+        }
+
         // ===================== ROOMS =====================
 
         public List<Room> GetRooms()

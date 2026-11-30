@@ -58,6 +58,29 @@ namespace BusinessLogic.Repository
             }
         }
 
+
+        // Ilang room (kasama ang dating binura) ang gumagamit ng room type
+        public int CountRoomsOfType(int roomTypeId)
+        {
+            using (var db = new AppDBContext())
+            {
+                return db.Rooms.Count(r => r.RoomTypeId == roomTypeId);
+            }
+        }
+
+        public void DeleteRoomType(int id)
+        {
+            using (var db = new AppDBContext())
+            {
+                RoomType? type = db.RoomTypes.Find(id);
+                if (type != null)
+                {
+                    db.RoomTypes.Remove(type);
+                    db.SaveChanges();
+                }
+            }
+        }
+
         // ===================== ROOMS =====================
 
         public List<Room> GetRooms()

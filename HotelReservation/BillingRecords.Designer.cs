@@ -28,83 +28,24 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            btnBillingRecords = new Button();
-            btnReservationRecords = new Button();
-            btnGuestRecords = new Button();
-            btnRoomsMaintenance = new Button();
-            label1 = new Label();
+            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
             panel1 = new Panel();
             dgvBillingRecords = new DataGridView();
             btnSearch = new Button();
             txtSearchReservationId = new TextBox();
             label5 = new Label();
             label4 = new Label();
-            lblUser = new Label();
             btnLogout = new Button();
+            button5 = new Button();
+            btnBillingRecords = new Button();
+            btnReservationRecords = new Button();
+            btnGuestRecords = new Button();
+            btnRoomsMaintenance = new Button();
+            label1 = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBillingRecords).BeginInit();
             SuspendLayout();
-            // 
-            // btnBillingRecords
-            // 
-            btnBillingRecords.BackColor = Color.OliveDrab;
-            btnBillingRecords.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnBillingRecords.ForeColor = Color.White;
-            btnBillingRecords.Location = new Point(12, 336);
-            btnBillingRecords.Name = "btnBillingRecords";
-            btnBillingRecords.Size = new Size(225, 71);
-            btnBillingRecords.TabIndex = 10;
-            btnBillingRecords.Text = "Billing Records";
-            btnBillingRecords.UseVisualStyleBackColor = false;
-            // 
-            // btnReservationRecords
-            // 
-            btnReservationRecords.BackColor = Color.OliveDrab;
-            btnReservationRecords.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnReservationRecords.ForeColor = Color.White;
-            btnReservationRecords.Location = new Point(12, 258);
-            btnReservationRecords.Name = "btnReservationRecords";
-            btnReservationRecords.Size = new Size(225, 72);
-            btnReservationRecords.TabIndex = 9;
-            btnReservationRecords.Text = "Reservation Records";
-            btnReservationRecords.UseVisualStyleBackColor = false;
-            // 
-            // btnGuestRecords
-            // 
-            btnGuestRecords.BackColor = Color.OliveDrab;
-            btnGuestRecords.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnGuestRecords.ForeColor = Color.White;
-            btnGuestRecords.Location = new Point(12, 172);
-            btnGuestRecords.Name = "btnGuestRecords";
-            btnGuestRecords.Size = new Size(225, 80);
-            btnGuestRecords.TabIndex = 8;
-            btnGuestRecords.Text = "Guest Records";
-            btnGuestRecords.UseVisualStyleBackColor = false;
-            // 
-            // btnRoomsMaintenance
-            // 
-            btnRoomsMaintenance.BackColor = Color.OliveDrab;
-            btnRoomsMaintenance.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRoomsMaintenance.ForeColor = Color.White;
-            btnRoomsMaintenance.Location = new Point(12, 88);
-            btnRoomsMaintenance.Name = "btnRoomsMaintenance";
-            btnRoomsMaintenance.Size = new Size(225, 78);
-            btnRoomsMaintenance.TabIndex = 7;
-            btnRoomsMaintenance.Text = " Rooms Maintenance";
-            btnRoomsMaintenance.UseVisualStyleBackColor = false;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.ForeColor = SystemColors.ButtonHighlight;
-            label1.Location = new Point(12, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(270, 41);
-            label1.TabIndex = 11;
-            label1.Text = "Hotel Reservation";
             // 
             // panel1
             // 
@@ -114,48 +55,49 @@
             panel1.Controls.Add(txtSearchReservationId);
             panel1.Controls.Add(label5);
             panel1.Controls.Add(label4);
-            panel1.Location = new Point(282, 88);
+            panel1.Location = new Point(467, 136);
             panel1.Name = "panel1";
-            panel1.Size = new Size(794, 549);
+            panel1.Size = new Size(1319, 800);
             panel1.TabIndex = 12;
             // 
             // dgvBillingRecords
             // 
             dgvBillingRecords.AllowUserToAddRows = false;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle1.ForeColor = Color.Black;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dgvBillingRecords.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle15.BackColor = SystemColors.Control;
+            dataGridViewCellStyle15.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle15.ForeColor = Color.Black;
+            dataGridViewCellStyle15.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle15.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle15.WrapMode = DataGridViewTriState.True;
+            dgvBillingRecords.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle15;
             dgvBillingRecords.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = SystemColors.Window;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = Color.Black;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgvBillingRecords.DefaultCellStyle = dataGridViewCellStyle2;
-            dgvBillingRecords.Location = new Point(9, 128);
+            dataGridViewCellStyle16.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle16.BackColor = SystemColors.Window;
+            dataGridViewCellStyle16.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle16.ForeColor = Color.Black;
+            dataGridViewCellStyle16.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle16.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle16.WrapMode = DataGridViewTriState.False;
+            dgvBillingRecords.DefaultCellStyle = dataGridViewCellStyle16;
+            dgvBillingRecords.Location = new Point(30, 135);
             dgvBillingRecords.MultiSelect = false;
             dgvBillingRecords.Name = "dgvBillingRecords";
             dgvBillingRecords.ReadOnly = true;
             dgvBillingRecords.RowHeadersWidth = 51;
+            dgvBillingRecords.ScrollBars = ScrollBars.None;
             dgvBillingRecords.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvBillingRecords.Size = new Size(779, 412);
+            dgvBillingRecords.Size = new Size(1259, 610);
             dgvBillingRecords.TabIndex = 17;
             // 
             // btnSearch
             // 
-            btnSearch.BackColor = Color.LightGray;
+            btnSearch.BackColor = Color.OliveDrab;
             btnSearch.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnSearch.ForeColor = Color.Black;
-            btnSearch.Location = new Point(401, 59);
+            btnSearch.ForeColor = Color.White;
+            btnSearch.Location = new Point(551, 73);
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(161, 43);
+            btnSearch.Size = new Size(150, 42);
             btnSearch.TabIndex = 16;
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = false;
@@ -163,16 +105,16 @@
             // txtSearchReservationId
             // 
             txtSearchReservationId.BackColor = Color.White;
-            txtSearchReservationId.Location = new Point(212, 70);
+            txtSearchReservationId.Location = new Point(210, 80);
             txtSearchReservationId.Name = "txtSearchReservationId";
-            txtSearchReservationId.Size = new Size(174, 27);
+            txtSearchReservationId.Size = new Size(320, 27);
             txtSearchReservationId.TabIndex = 2;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(23, 71);
+            label5.Location = new Point(30, 85);
             label5.Name = "label5";
             label5.Size = new Size(183, 23);
             label5.TabIndex = 1;
@@ -188,43 +130,104 @@
             label4.TabIndex = 0;
             label4.Text = "Billing Records (View Only)";
             // 
-            // lblUser
-            // 
-            lblUser.AutoSize = true;
-            lblUser.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblUser.ForeColor = SystemColors.ButtonHighlight;
-            lblUser.Location = new Point(805, 44);
-            lblUser.Name = "lblUser";
-            lblUser.Size = new Size(51, 28);
-            lblUser.TabIndex = 13;
-            lblUser.Text = "User";
-            // 
             // btnLogout
             // 
             btnLogout.BackColor = Color.White;
-            btnLogout.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnLogout.ForeColor = Color.Black;
-            btnLogout.Location = new Point(882, 37);
+            btnLogout.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLogout.ForeColor = Color.OliveDrab;
+            btnLogout.Location = new Point(467, 942);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(161, 43);
+            btnLogout.Size = new Size(88, 28);
             btnLogout.TabIndex = 15;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
+            // 
+            // button5
+            // 
+            button5.BackColor = Color.OliveDrab;
+            button5.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button5.ForeColor = Color.White;
+            button5.Location = new Point(79, 208);
+            button5.Name = "button5";
+            button5.Size = new Size(364, 82);
+            button5.TabIndex = 44;
+            button5.Text = " Room Updates";
+            button5.UseVisualStyleBackColor = false;
+            // 
+            // btnBillingRecords
+            // 
+            btnBillingRecords.BackColor = Color.DarkOliveGreen;
+            btnBillingRecords.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnBillingRecords.ForeColor = Color.White;
+            btnBillingRecords.Location = new Point(79, 624);
+            btnBillingRecords.Name = "btnBillingRecords";
+            btnBillingRecords.Size = new Size(364, 82);
+            btnBillingRecords.TabIndex = 43;
+            btnBillingRecords.Text = "Billing Records";
+            btnBillingRecords.UseVisualStyleBackColor = false;
+            // 
+            // btnReservationRecords
+            // 
+            btnReservationRecords.BackColor = Color.OliveDrab;
+            btnReservationRecords.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnReservationRecords.ForeColor = Color.White;
+            btnReservationRecords.Location = new Point(79, 520);
+            btnReservationRecords.Name = "btnReservationRecords";
+            btnReservationRecords.Size = new Size(364, 82);
+            btnReservationRecords.TabIndex = 42;
+            btnReservationRecords.Text = "Reservation Records";
+            btnReservationRecords.UseVisualStyleBackColor = false;
+            // 
+            // btnGuestRecords
+            // 
+            btnGuestRecords.BackColor = Color.OliveDrab;
+            btnGuestRecords.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnGuestRecords.ForeColor = Color.White;
+            btnGuestRecords.Location = new Point(79, 416);
+            btnGuestRecords.Name = "btnGuestRecords";
+            btnGuestRecords.Size = new Size(364, 82);
+            btnGuestRecords.TabIndex = 41;
+            btnGuestRecords.Text = "Guest Records";
+            btnGuestRecords.UseVisualStyleBackColor = false;
+            // 
+            // btnRoomsMaintenance
+            // 
+            btnRoomsMaintenance.BackColor = Color.OliveDrab;
+            btnRoomsMaintenance.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRoomsMaintenance.ForeColor = Color.White;
+            btnRoomsMaintenance.Location = new Point(79, 312);
+            btnRoomsMaintenance.Name = "btnRoomsMaintenance";
+            btnRoomsMaintenance.Size = new Size(364, 82);
+            btnRoomsMaintenance.TabIndex = 40;
+            btnRoomsMaintenance.Text = " Rooms Maintenance";
+            btnRoomsMaintenance.UseVisualStyleBackColor = false;
+            // 
+            // label1
+            // 
+            label1.Dock = DockStyle.Top;
+            label1.Font = new Font("Segoe UI", 30F, FontStyle.Bold);
+            label1.ForeColor = SystemColors.ButtonHighlight;
+            label1.Location = new Point(0, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(1902, 100);
+            label1.TabIndex = 45;
+            label1.Text = "Hotel Reservation";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // BillingRecords
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.OliveDrab;
-            ClientSize = new Size(1097, 663);
-            Controls.Add(btnLogout);
-            Controls.Add(lblUser);
-            Controls.Add(panel1);
+            ClientSize = new Size(1902, 1033);
             Controls.Add(label1);
+            Controls.Add(button5);
             Controls.Add(btnBillingRecords);
             Controls.Add(btnReservationRecords);
             Controls.Add(btnGuestRecords);
             Controls.Add(btnRoomsMaintenance);
+            Controls.Add(btnLogout);
+            Controls.Add(panel1);
             Name = "BillingRecords";
             Text = "BillingRecords";
             Load += BillingRecords_Load;
@@ -232,23 +235,21 @@
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBillingRecords).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
-
-        private Button btnBillingRecords;
-        private Button btnReservationRecords;
-        private Button btnGuestRecords;
-        private Button btnRoomsMaintenance;
-        private Label label1;
         private Panel panel1;
-        private Label lblUser;
         private Label label4;
         private Button btnLogout;
         private DataGridView dgvBillingRecords;
         private Button btnSearch;
         private TextBox txtSearchReservationId;
         private Label label5;
+        private Button button5;
+        private Button btnBillingRecords;
+        private Button btnReservationRecords;
+        private Button btnGuestRecords;
+        private Button btnRoomsMaintenance;
+        private Label label1;
     }
 }
