@@ -120,6 +120,9 @@ namespace BusinessLogic.Controller
             if (!IsValidName(guest.LastName))
                 throw new Exception("Last name must contain letters only.");
 
+            if (guest.MiddleName.Trim() != "" && !IsValidName(guest.MiddleName))
+                throw new Exception("Middle name must contain letters only.");
+
             if (!IsValidName(guest.EmergencyContactName))
                 throw new Exception("Emergency contact name must contain letters only.");
 

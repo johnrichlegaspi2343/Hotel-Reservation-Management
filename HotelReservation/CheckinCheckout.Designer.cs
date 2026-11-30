@@ -73,11 +73,12 @@
             // 
             // btnLogout
             // 
-            btnLogout.BackColor = Color.OliveDrab;
-            btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(1657, 151);
+            btnLogout.BackColor = Color.White;
+            btnLogout.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLogout.ForeColor = Color.OliveDrab;
+            btnLogout.Location = new Point(467, 942);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(205, 48);
+            btnLogout.Size = new Size(88, 28);
             btnLogout.TabIndex = 8;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
@@ -110,7 +111,7 @@
             panel1.Controls.Add(label6);
             panel1.Controls.Add(label5);
             panel1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            panel1.Location = new Point(543, 205);
+            panel1.Location = new Point(467, 136);
             panel1.Name = "panel1";
             panel1.Size = new Size(1319, 800);
             panel1.TabIndex = 12;
@@ -127,7 +128,7 @@
             // lblSelected
             // 
             lblSelected.AutoSize = true;
-            lblSelected.Location = new Point(315, 30);
+            lblSelected.Location = new Point(315, 27);
             lblSelected.Name = "lblSelected";
             lblSelected.Size = new Size(65, 28);
             lblSelected.TabIndex = 35;
@@ -214,8 +215,9 @@
             // btnFindGuest
             // 
             btnFindGuest.BackColor = Color.OliveDrab;
+            btnFindGuest.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnFindGuest.ForeColor = Color.White;
-            btnFindGuest.Location = new Point(81, 27);
+            btnFindGuest.Location = new Point(58, 27);
             btnFindGuest.Name = "btnFindGuest";
             btnFindGuest.Size = new Size(191, 47);
             btnFindGuest.TabIndex = 33;

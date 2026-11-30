@@ -40,6 +40,7 @@ namespace HotelReservation
             btnCancelReservation.Click += btnCancelReservation_Click;
 
             // Sidebar
+            btnAvailability.Click += btnAvailability_Click;
             btnGuests.Click += btnGuests_Click;
             btnReservation.Click += btnReservation_Click;
             btnCheckInCheckOut.Click += btnCheckInCheckOut_Click;
@@ -444,6 +445,10 @@ namespace HotelReservation
 
         // ===================== SIDEBAR =====================
 
+        private void btnAvailability_Click(object sender, EventArgs e)
+        {
+            Navigator.Open(this, new FrontDesk());
+        }
         private void btnGuests_Click(object sender, EventArgs e)
         {
             Navigator.Open(this, new GuestsInformation());

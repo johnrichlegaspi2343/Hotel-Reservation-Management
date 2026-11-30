@@ -37,6 +37,7 @@ namespace HotelReservation
             SetupGuestPanel();
 
             // Sidebar
+            btnAvailability.Click += btnAvailability_Click;
             btnGuests.Click += btnGuests_Click;
             btnCheckInCheckOut.Click += btnCheckInCheckOut_Click;
             btnBillingPayment.Click += btnBillingPayment_Click;
@@ -74,7 +75,6 @@ namespace HotelReservation
 
         private void SetupForm()
         {
-            lblUser.Text = "Front Desk: " + Session.CurrentUser?.Username;
 
             // Room Type filter: "All" + lahat ng type galing database
             cmbRoomType.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -640,6 +640,11 @@ namespace HotelReservation
         }
 
         // ===================== SIDEBAR =====================
+        private void btnAvailability_Click(object sender, EventArgs e)
+        {
+            Navigator.Open(this, new FrontDesk());
+        }
+
 
         private void btnGuests_Click(object sender, EventArgs e)
         {

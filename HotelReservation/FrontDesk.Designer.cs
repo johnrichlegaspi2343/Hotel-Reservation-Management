@@ -28,17 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             label1 = new Label();
             lblFrontDesk = new Label();
-            btnGuests = new Button();
-            btnReservation = new Button();
-            btnReservationStatus = new Button();
-            btnCheckInCheckOut = new Button();
-            btnBillingPayment = new Button();
             btnLogout = new Button();
             panel1 = new Panel();
-            label3 = new Label();
             label8 = new Label();
             nudGuests = new NumericUpDown();
             label7 = new Label();
@@ -48,7 +42,6 @@
             dtpCheckOut = new DateTimePicker();
             dtpCheckIn = new DateTimePicker();
             btnRefresh = new Button();
-            cmbStatus = new ComboBox();
             lblMaintenance = new Label();
             lblOccupied = new Label();
             lblReserved = new Label();
@@ -58,8 +51,13 @@
             lblHotelTime = new Label();
             lblTitle = new Label();
             txtSearch = new TextBox();
-            label2 = new Label();
             dgvRooms = new DataGridView();
+            btnAvailability = new Button();
+            btnBillingPayment = new Button();
+            btnCheckInCheckOut = new Button();
+            btnReservationStatus = new Button();
+            btnReservation = new Button();
+            btnGuests = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudGuests).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvRooms).BeginInit();
@@ -87,75 +85,14 @@
             lblFrontDesk.TabIndex = 1;
             lblFrontDesk.Text = "< user >";
             // 
-            // btnGuests
-            // 
-            btnGuests.BackColor = Color.OliveDrab;
-            btnGuests.Font = new Font("Microsoft Sans Serif", 16.2F, FontStyle.Bold);
-            btnGuests.ForeColor = Color.White;
-            btnGuests.Location = new Point(79, 208);
-            btnGuests.Name = "btnGuests";
-            btnGuests.Size = new Size(364, 82);
-            btnGuests.TabIndex = 2;
-            btnGuests.Text = "Guests Information";
-            btnGuests.UseVisualStyleBackColor = false;
-            btnGuests.Click += button1_Click;
-            // 
-            // btnReservation
-            // 
-            btnReservation.BackColor = Color.OliveDrab;
-            btnReservation.Font = new Font("Microsoft Sans Serif", 16.2F, FontStyle.Bold);
-            btnReservation.ForeColor = Color.White;
-            btnReservation.Location = new Point(79, 312);
-            btnReservation.Name = "btnReservation";
-            btnReservation.Size = new Size(364, 82);
-            btnReservation.TabIndex = 4;
-            btnReservation.Text = "Reservation";
-            btnReservation.UseVisualStyleBackColor = false;
-            // 
-            // btnReservationStatus
-            // 
-            btnReservationStatus.BackColor = Color.OliveDrab;
-            btnReservationStatus.Font = new Font("Microsoft Sans Serif", 16.2F, FontStyle.Bold);
-            btnReservationStatus.ForeColor = Color.White;
-            btnReservationStatus.Location = new Point(79, 434);
-            btnReservationStatus.Name = "btnReservationStatus";
-            btnReservationStatus.Size = new Size(364, 82);
-            btnReservationStatus.TabIndex = 5;
-            btnReservationStatus.Text = "Reservation Status";
-            btnReservationStatus.UseVisualStyleBackColor = false;
-            // 
-            // btnCheckInCheckOut
-            // 
-            btnCheckInCheckOut.BackColor = Color.OliveDrab;
-            btnCheckInCheckOut.Font = new Font("Microsoft Sans Serif", 16.2F, FontStyle.Bold);
-            btnCheckInCheckOut.ForeColor = Color.White;
-            btnCheckInCheckOut.Location = new Point(79, 549);
-            btnCheckInCheckOut.Name = "btnCheckInCheckOut";
-            btnCheckInCheckOut.Size = new Size(364, 82);
-            btnCheckInCheckOut.TabIndex = 6;
-            btnCheckInCheckOut.Text = "Check-In / Check-Out";
-            btnCheckInCheckOut.UseVisualStyleBackColor = false;
-            // 
-            // btnBillingPayment
-            // 
-            btnBillingPayment.BackColor = Color.OliveDrab;
-            btnBillingPayment.Font = new Font("Microsoft Sans Serif", 16.2F, FontStyle.Bold);
-            btnBillingPayment.ForeColor = Color.White;
-            btnBillingPayment.Location = new Point(79, 660);
-            btnBillingPayment.Name = "btnBillingPayment";
-            btnBillingPayment.Size = new Size(364, 82);
-            btnBillingPayment.TabIndex = 7;
-            btnBillingPayment.Text = "Billing / Payment";
-            btnBillingPayment.UseVisualStyleBackColor = false;
-            // 
             // btnLogout
             // 
             btnLogout.BackColor = Color.White;
-            btnLogout.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold);
+            btnLogout.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnLogout.ForeColor = Color.OliveDrab;
-            btnLogout.Location = new Point(1688, 122);
+            btnLogout.Location = new Point(467, 942);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(148, 49);
+            btnLogout.Size = new Size(88, 28);
             btnLogout.TabIndex = 8;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
@@ -163,7 +100,6 @@
             // panel1
             // 
             panel1.BackColor = Color.White;
-            panel1.Controls.Add(label3);
             panel1.Controls.Add(label8);
             panel1.Controls.Add(nudGuests);
             panel1.Controls.Add(label7);
@@ -173,7 +109,6 @@
             panel1.Controls.Add(dtpCheckOut);
             panel1.Controls.Add(dtpCheckIn);
             panel1.Controls.Add(btnRefresh);
-            panel1.Controls.Add(cmbStatus);
             panel1.Controls.Add(lblMaintenance);
             panel1.Controls.Add(lblOccupied);
             panel1.Controls.Add(lblReserved);
@@ -183,31 +118,19 @@
             panel1.Controls.Add(lblHotelTime);
             panel1.Controls.Add(lblTitle);
             panel1.Controls.Add(txtSearch);
-            panel1.Controls.Add(label2);
             panel1.Controls.Add(dgvRooms);
             panel1.ForeColor = Color.White;
-            panel1.Location = new Point(543, 205);
+            panel1.Location = new Point(467, 136);
             panel1.Name = "panel1";
             panel1.Size = new Size(1319, 800);
             panel1.TabIndex = 10;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label3.ForeColor = Color.Black;
-            label3.Location = new Point(516, 167);
-            label3.Name = "label3";
-            label3.Size = new Size(97, 38);
-            label3.TabIndex = 22;
-            label3.Text = "Status:";
             // 
             // label8
             // 
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label8.ForeColor = Color.Black;
-            label8.Location = new Point(799, 167);
+            label8.Location = new Point(456, 170);
             label8.Name = "label8";
             label8.Size = new Size(81, 38);
             label8.TabIndex = 21;
@@ -216,7 +139,7 @@
             // nudGuests
             // 
             nudGuests.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            nudGuests.Location = new Point(1202, 177);
+            nudGuests.Location = new Point(893, 176);
             nudGuests.Name = "nudGuests";
             nudGuests.Size = new Size(65, 31);
             nudGuests.TabIndex = 20;
@@ -226,7 +149,7 @@
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label7.ForeColor = Color.Black;
-            label7.Location = new Point(1096, 170);
+            label7.Location = new Point(785, 170);
             label7.Name = "label7";
             label7.Size = new Size(114, 38);
             label7.TabIndex = 19;
@@ -234,8 +157,8 @@
             // 
             // btnCheckDates
             // 
-            btnCheckDates.BackColor = Color.PaleGreen;
-            btnCheckDates.ForeColor = Color.Black;
+            btnCheckDates.BackColor = Color.OliveDrab;
+            btnCheckDates.ForeColor = Color.White;
             btnCheckDates.Location = new Point(997, 247);
             btnCheckDates.Name = "btnCheckDates";
             btnCheckDates.Size = new Size(112, 42);
@@ -283,29 +206,21 @@
             // 
             // btnRefresh
             // 
-            btnRefresh.BackColor = Color.PaleGreen;
-            btnRefresh.ForeColor = Color.Black;
-            btnRefresh.Location = new Point(1155, 245);
+            btnRefresh.BackColor = Color.OliveDrab;
+            btnRefresh.ForeColor = Color.White;
+            btnRefresh.Location = new Point(1155, 247);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(112, 42);
             btnRefresh.TabIndex = 13;
             btnRefresh.Text = "Refresh";
             btnRefresh.UseVisualStyleBackColor = false;
             // 
-            // cmbStatus
-            // 
-            cmbStatus.FormattingEnabled = true;
-            cmbStatus.Location = new Point(619, 178);
-            cmbStatus.Name = "cmbStatus";
-            cmbStatus.Size = new Size(151, 28);
-            cmbStatus.TabIndex = 12;
-            // 
             // lblMaintenance
             // 
             lblMaintenance.AutoSize = true;
             lblMaintenance.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblMaintenance.ForeColor = Color.Black;
-            lblMaintenance.Location = new Point(747, 80);
+            lblMaintenance.Location = new Point(747, 95);
             lblMaintenance.Name = "lblMaintenance";
             lblMaintenance.Size = new Size(214, 38);
             lblMaintenance.TabIndex = 10;
@@ -316,7 +231,7 @@
             lblOccupied.AutoSize = true;
             lblOccupied.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblOccupied.ForeColor = Color.Black;
-            lblOccupied.Location = new Point(507, 80);
+            lblOccupied.Location = new Point(507, 95);
             lblOccupied.Name = "lblOccupied";
             lblOccupied.Size = new Size(171, 38);
             lblOccupied.TabIndex = 9;
@@ -327,7 +242,7 @@
             lblReserved.AutoSize = true;
             lblReserved.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblReserved.ForeColor = Color.Black;
-            lblReserved.Location = new Point(271, 80);
+            lblReserved.Location = new Point(271, 95);
             lblReserved.Name = "lblReserved";
             lblReserved.Size = new Size(166, 38);
             lblReserved.TabIndex = 8;
@@ -335,9 +250,9 @@
             // 
             // btnSearch
             // 
-            btnSearch.BackColor = Color.PaleGreen;
-            btnSearch.ForeColor = Color.Black;
-            btnSearch.Location = new Point(352, 175);
+            btnSearch.BackColor = Color.OliveDrab;
+            btnSearch.ForeColor = Color.White;
+            btnSearch.Location = new Point(251, 178);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(108, 33);
             btnSearch.TabIndex = 7;
@@ -347,7 +262,7 @@
             // cmbRoomType
             // 
             cmbRoomType.FormattingEnabled = true;
-            cmbRoomType.Location = new Point(886, 177);
+            cmbRoomType.Location = new Point(543, 178);
             cmbRoomType.Name = "cmbRoomType";
             cmbRoomType.Size = new Size(166, 28);
             cmbRoomType.TabIndex = 6;
@@ -357,7 +272,7 @@
             lblAvailable.AutoSize = true;
             lblAvailable.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblAvailable.ForeColor = Color.Black;
-            lblAvailable.Location = new Point(27, 80);
+            lblAvailable.Location = new Point(27, 95);
             lblAvailable.Name = "lblAvailable";
             lblAvailable.Size = new Size(156, 38);
             lblAvailable.TabIndex = 5;
@@ -368,7 +283,7 @@
             lblHotelTime.AutoSize = true;
             lblHotelTime.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblHotelTime.ForeColor = Color.Black;
-            lblHotelTime.Location = new Point(747, 12);
+            lblHotelTime.Location = new Point(483, 12);
             lblHotelTime.Name = "lblHotelTime";
             lblHotelTime.Size = new Size(95, 38);
             lblHotelTime.TabIndex = 4;
@@ -387,34 +302,23 @@
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(132, 178);
+            txtSearch.Location = new Point(27, 178);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(212, 27);
+            txtSearch.Size = new Size(218, 27);
             txtSearch.TabIndex = 2;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.Black;
-            label2.Location = new Point(26, 167);
-            label2.Name = "label2";
-            label2.Size = new Size(114, 38);
-            label2.TabIndex = 1;
-            label2.Text = "Search: ";
             // 
             // dgvRooms
             // 
             dgvRooms.AllowUserToAddRows = false;
             dgvRooms.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = SystemColors.Window;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle4.ForeColor = Color.White;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
-            dgvRooms.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.Window;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle1.ForeColor = Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
+            dgvRooms.DefaultCellStyle = dataGridViewCellStyle1;
             dgvRooms.Location = new Point(27, 323);
             dgvRooms.Name = "dgvRooms";
             dgvRooms.ReadOnly = true;
@@ -423,19 +327,92 @@
             dgvRooms.Size = new Size(1276, 463);
             dgvRooms.TabIndex = 0;
             // 
+            // btnAvailability
+            // 
+            btnAvailability.BackColor = Color.DarkOliveGreen;
+            btnAvailability.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btnAvailability.ForeColor = Color.White;
+            btnAvailability.Location = new Point(79, 208);
+            btnAvailability.Name = "btnAvailability";
+            btnAvailability.Size = new Size(364, 82);
+            btnAvailability.TabIndex = 36;
+            btnAvailability.Text = "Room Availability";
+            btnAvailability.UseVisualStyleBackColor = false;
+            // 
+            // btnBillingPayment
+            // 
+            btnBillingPayment.BackColor = Color.OliveDrab;
+            btnBillingPayment.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btnBillingPayment.ForeColor = Color.White;
+            btnBillingPayment.Location = new Point(79, 728);
+            btnBillingPayment.Name = "btnBillingPayment";
+            btnBillingPayment.Size = new Size(364, 82);
+            btnBillingPayment.TabIndex = 35;
+            btnBillingPayment.Text = "Billing / Payment";
+            btnBillingPayment.UseVisualStyleBackColor = false;
+            // 
+            // btnCheckInCheckOut
+            // 
+            btnCheckInCheckOut.BackColor = Color.OliveDrab;
+            btnCheckInCheckOut.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btnCheckInCheckOut.ForeColor = Color.White;
+            btnCheckInCheckOut.Location = new Point(79, 624);
+            btnCheckInCheckOut.Name = "btnCheckInCheckOut";
+            btnCheckInCheckOut.Size = new Size(364, 82);
+            btnCheckInCheckOut.TabIndex = 34;
+            btnCheckInCheckOut.Text = "Check-In / Check-Out";
+            btnCheckInCheckOut.UseVisualStyleBackColor = false;
+            // 
+            // btnReservationStatus
+            // 
+            btnReservationStatus.BackColor = Color.OliveDrab;
+            btnReservationStatus.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btnReservationStatus.ForeColor = Color.White;
+            btnReservationStatus.Location = new Point(79, 520);
+            btnReservationStatus.Name = "btnReservationStatus";
+            btnReservationStatus.Size = new Size(364, 82);
+            btnReservationStatus.TabIndex = 33;
+            btnReservationStatus.Text = "Manage Reservation";
+            btnReservationStatus.UseVisualStyleBackColor = false;
+            // 
+            // btnReservation
+            // 
+            btnReservation.BackColor = Color.OliveDrab;
+            btnReservation.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btnReservation.ForeColor = Color.White;
+            btnReservation.Location = new Point(79, 416);
+            btnReservation.Name = "btnReservation";
+            btnReservation.Size = new Size(364, 82);
+            btnReservation.TabIndex = 32;
+            btnReservation.Text = "Reservation";
+            btnReservation.UseVisualStyleBackColor = false;
+            // 
+            // btnGuests
+            // 
+            btnGuests.BackColor = Color.OliveDrab;
+            btnGuests.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btnGuests.ForeColor = Color.White;
+            btnGuests.Location = new Point(79, 312);
+            btnGuests.Name = "btnGuests";
+            btnGuests.Size = new Size(364, 82);
+            btnGuests.TabIndex = 31;
+            btnGuests.Text = " Guest's Information";
+            btnGuests.UseVisualStyleBackColor = false;
+            // 
             // FrontDesk
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.OliveDrab;
             ClientSize = new Size(1902, 1033);
-            Controls.Add(panel1);
-            Controls.Add(btnLogout);
+            Controls.Add(btnAvailability);
             Controls.Add(btnBillingPayment);
             Controls.Add(btnCheckInCheckOut);
             Controls.Add(btnReservationStatus);
             Controls.Add(btnReservation);
             Controls.Add(btnGuests);
+            Controls.Add(panel1);
+            Controls.Add(btnLogout);
             Controls.Add(lblFrontDesk);
             Controls.Add(label1);
             ForeColor = Color.White;
@@ -455,14 +432,8 @@
 
         private Label label1;
         private Label lblFrontDesk;
-        private Button btnGuests;
-        private Button btnReservation;
-        private Button btnReservationStatus;
-        private Button btnCheckInCheckOut;
-        private Button btnBillingPayment;
         private Button btnLogout;
         private Panel panel1;
-        private Label label2;
         private DataGridView dgvRooms;
         private TextBox txtSearch;
         private ComboBox cmbRoomType;
@@ -476,13 +447,17 @@
         private DateTimePicker dtpCheckOut;
         private DateTimePicker dtpCheckIn;
         private Button btnRefresh;
-        private ComboBox cmbStatus;
         private Label label6;
         private Label label5;
         private Label label7;
         private Button btnCheckDates;
         private NumericUpDown nudGuests;
         private Label label8;
-        private Label label3;
+        private Button btnAvailability;
+        private Button btnBillingPayment;
+        private Button btnCheckInCheckOut;
+        private Button btnReservationStatus;
+        private Button btnReservation;
+        private Button btnGuests;
     }
 }

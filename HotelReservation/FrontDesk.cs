@@ -15,9 +15,10 @@ namespace HotelReservation
         public FrontDesk()
         {
             InitializeComponent();
-            lblFrontDesk.Text = "Front Desk: " + Session.CurrentUser?.Username;
 
             // Sidebar (ang btnGuests ay naka-connect na sa designer -> button1_Click)
+            btnAvailability.Click += btnAvailability_Click;
+            btnGuests.Click += btnGuests_Click;
             btnReservation.Click += btnReservation_Click;
             btnCheckInCheckOut.Click += btnCheckInCheckOut_Click;
             btnBillingPayment.Click += btnBillingPayment_Click;
@@ -29,7 +30,6 @@ namespace HotelReservation
             btnRefresh.Click += btnRefresh_Click;
             btnCheckDates.Click += btnCheckDates_Click;
             txtSearch.KeyDown += txtSearch_KeyDown;
-            cmbStatus.SelectedIndexChanged += Filter_Changed;
             cmbRoomType.SelectedIndexChanged += Filter_Changed;
 
             this.FormClosed += FrontDesk_FormClosed;
@@ -44,14 +44,6 @@ namespace HotelReservation
                 "  |  Check-in: " + HotelPolicy.CheckInTimeText +
                 "  |  Check-out: " + HotelPolicy.CheckOutTimeText;
 
-            // Status filter
-            cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbStatus.Items.Clear();
-            cmbStatus.Items.Add("All");
-            cmbStatus.Items.Add("Available");
-            cmbStatus.Items.Add("Reserved");
-            cmbStatus.Items.Add("Occupied");
-            cmbStatus.Items.Add("Maintenance");
 
             // Room type filter (galing database)
             cmbRoomType.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -70,11 +62,8 @@ namespace HotelReservation
             }
 
             // Para hindi mag-filter habang sine-set pa lang
-            cmbStatus.SelectedIndexChanged -= Filter_Changed;
             cmbRoomType.SelectedIndexChanged -= Filter_Changed;
-            cmbStatus.SelectedIndex = 0;
             cmbRoomType.SelectedIndex = 0;
-            cmbStatus.SelectedIndexChanged += Filter_Changed;
             cmbRoomType.SelectedIndexChanged += Filter_Changed;
 
             // Check by date: default ay ngayon hanggang bukas
@@ -158,7 +147,6 @@ namespace HotelReservation
         private void ShowFilteredRooms()
         {
             string search = txtSearch.Text.Trim().ToLower();
-            string status = cmbStatus.Text;
             string type = cmbRoomType.Text;
 
             List<Room> result = new List<Room>();
@@ -174,7 +162,6 @@ namespace HotelReservation
                     if (!match) continue;
                 }
 
-                if (status != "" && status != "All" && room.Status != status) continue;
                 if (type != "" && type != "All" && room.RoomTypeName != type) continue;
 
                 result.Add(room);
@@ -246,11 +233,8 @@ namespace HotelReservation
         {
             txtSearch.Text = "";
 
-            cmbStatus.SelectedIndexChanged -= Filter_Changed;
             cmbRoomType.SelectedIndexChanged -= Filter_Changed;
-            cmbStatus.SelectedIndex = 0;
             cmbRoomType.SelectedIndex = 0;
-            cmbStatus.SelectedIndexChanged += Filter_Changed;
             cmbRoomType.SelectedIndexChanged += Filter_Changed;
 
             LoadRooms();
@@ -302,7 +286,13 @@ namespace HotelReservation
         // ================= SIDEBAR =================
 
         // Guests Information
-        private void button1_Click(object sender, EventArgs e)
+
+        private void btnAvailability_Click(object sender, EventArgs e)
+        {
+            Navigator.Open(this, new FrontDesk());
+        }
+
+        private void btnGuests_Click(object sender, EventArgs e)
         {
             Navigator.Open(this, new GuestsInformation());
         }
