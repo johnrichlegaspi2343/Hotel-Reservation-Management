@@ -34,7 +34,7 @@ namespace HotelReservation   // <-- palitan kung iba ang namespace sa file mo
         {
             if (BusinessLogic.Session.CurrentUser != null)
             {
-                lblUser.Text = BusinessLogic.Session.CurrentUser.Username;
+                
             }
 
             SetupGrid();
@@ -149,6 +149,11 @@ namespace HotelReservation   // <-- palitan kung iba ang namespace sa file mo
         private void GuestRecords_FormClosed(object sender, FormClosedEventArgs e)
         {
             Navigator.ExitIfUserClosed(e);
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
