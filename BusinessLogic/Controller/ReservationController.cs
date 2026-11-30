@@ -348,8 +348,8 @@ namespace BusinessLogic.Controller
 
         // Check-in ng LAHAT ng room ng reservation.
         // Kinukuha ang security deposit (P1,000 bawat room).
-        // Ibinabalik ang early check-in fee (0 kung hindi maaga).
-        public decimal CheckIn(int reservationId)
+        // Walang bayad ang maagang check-in.
+        public void CheckIn(int reservationId)
         {
             Reservation? reservation = reservationRepo.GetReservationById(reservationId);
             if (reservation == null)
@@ -377,11 +377,6 @@ namespace BusinessLogic.Controller
                     throw new Exception("Room " + rr.Room?.RoomNumber + " still has a checked-in guest.");
             }
 
-            // Early check-in: bago mag-2:00 PM, P200 kada oras bawat room
-            int earlyHours = CountHours(DateTime.Now, reservation.ExpectedCheckIn);
-            decimal earlyFee = earlyHours * HotelPolicy.FeePerHour * reservation.Rooms.Count;
-            reservationRepo.UpdateFees(reservationId, earlyFee, reservation.LateCheckOutFee);
-
             // Security deposit: P1,000 bawat room
             decimal deposit = HotelPolicy.SecurityDepositPerRoom * reservation.Rooms.Count;
             reservationRepo.UpdateSecurityDeposit(reservationId, deposit);
@@ -390,8 +385,6 @@ namespace BusinessLogic.Controller
 
             // Automatic: nagiging Occupied ang lahat ng room
             RoomStatusHelper.RefreshRooms(reservation);
-
-            return earlyFee;
         }
 
         // Late check-out (bawat room):
@@ -419,7 +412,7 @@ namespace BusinessLogic.Controller
             // I-save lang kung tumaas ang multa
             if (lateFee > reservation.LateCheckOutFee)
             {
-                reservationRepo.UpdateFees(reservation.Id, reservation.EarlyCheckInFee, lateFee);
+                reservationRepo.UpdateLateCheckOutFee(reservation.Id, lateFee);
                 reservation.LateCheckOutFee = lateFee;
             }
 

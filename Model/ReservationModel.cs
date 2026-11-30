@@ -26,10 +26,7 @@ namespace Model
         public DateTime? ActualCheckIn { get; set; }
         public DateTime? ActualCheckOut { get; set; }
 
-        // Multa kapag maagang nag-check-in o late nag-check-out
-        [Column(TypeName = "decimal(10,2)")]
-        public decimal EarlyCheckInFee { get; set; }
-
+        // Multa kapag late nag-check-out (walang bayad ang maagang check-in)
         [Column(TypeName = "decimal(10,2)")]
         public decimal LateCheckOutFee { get; set; }
 
@@ -142,11 +139,11 @@ namespace Model
             get { return RoomRate * Nights; }
         }
 
-        // Early check-in fee + late check-out fee
+        // Late check-out fee
         [NotMapped]
         public decimal ExtraCharges
         {
-            get { return EarlyCheckInFee + LateCheckOutFee; }
+            get { return LateCheckOutFee; }
         }
 
         // Additional charges: extra bed, sira, nawala, atbp.
@@ -164,7 +161,7 @@ namespace Model
             }
         }
 
-        // Total Bill = Room Charges + Early/Late Fee + Additional Charges
+        // Total Bill = Room Charges + Late Check-Out Fee + Additional Charges
         [NotMapped]
         public decimal TotalBill
         {

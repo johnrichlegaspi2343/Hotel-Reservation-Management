@@ -121,7 +121,7 @@
             panel1.Controls.Add(btnClear);
             panel1.Controls.Add(btnFindGuest);
             panel1.Controls.Add(label5);
-            panel1.Location = new Point(511, 170);
+            panel1.Location = new Point(467, 136);
             panel1.Name = "panel1";
             panel1.Size = new Size(1319, 800);
             panel1.TabIndex = 9;
@@ -504,7 +504,7 @@
             btnAvailability.BackColor = Color.OliveDrab;
             btnAvailability.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             btnAvailability.ForeColor = Color.White;
-            btnAvailability.Location = new Point(71, 170);
+            btnAvailability.Location = new Point(79, 208);
             btnAvailability.Name = "btnAvailability";
             btnAvailability.Size = new Size(364, 82);
             btnAvailability.TabIndex = 30;
@@ -516,7 +516,7 @@
             btnBillingPayment.BackColor = Color.DarkOliveGreen;
             btnBillingPayment.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             btnBillingPayment.ForeColor = Color.White;
-            btnBillingPayment.Location = new Point(71, 690);
+            btnBillingPayment.Location = new Point(79, 728);
             btnBillingPayment.Name = "btnBillingPayment";
             btnBillingPayment.Size = new Size(364, 82);
             btnBillingPayment.TabIndex = 29;
@@ -528,7 +528,7 @@
             btnCheckInCheckOut.BackColor = Color.OliveDrab;
             btnCheckInCheckOut.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             btnCheckInCheckOut.ForeColor = Color.White;
-            btnCheckInCheckOut.Location = new Point(71, 586);
+            btnCheckInCheckOut.Location = new Point(79, 624);
             btnCheckInCheckOut.Name = "btnCheckInCheckOut";
             btnCheckInCheckOut.Size = new Size(364, 82);
             btnCheckInCheckOut.TabIndex = 28;
@@ -540,7 +540,7 @@
             btnReservationStatus.BackColor = Color.OliveDrab;
             btnReservationStatus.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             btnReservationStatus.ForeColor = Color.White;
-            btnReservationStatus.Location = new Point(71, 482);
+            btnReservationStatus.Location = new Point(79, 520);
             btnReservationStatus.Name = "btnReservationStatus";
             btnReservationStatus.Size = new Size(364, 82);
             btnReservationStatus.TabIndex = 27;
@@ -552,7 +552,7 @@
             btnReservation.BackColor = Color.OliveDrab;
             btnReservation.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             btnReservation.ForeColor = Color.White;
-            btnReservation.Location = new Point(71, 378);
+            btnReservation.Location = new Point(79, 416);
             btnReservation.Name = "btnReservation";
             btnReservation.Size = new Size(364, 82);
             btnReservation.TabIndex = 26;
@@ -564,7 +564,7 @@
             btnGuests.BackColor = Color.OliveDrab;
             btnGuests.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             btnGuests.ForeColor = Color.White;
-            btnGuests.Location = new Point(71, 274);
+            btnGuests.Location = new Point(79, 312);
             btnGuests.Name = "btnGuests";
             btnGuests.Size = new Size(364, 82);
             btnGuests.TabIndex = 25;
@@ -573,12 +573,12 @@
             // 
             // btnLogout
             // 
-            btnLogout.BackColor = Color.OliveDrab;
-            btnLogout.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(1625, 116);
+            btnLogout.BackColor = Color.White;
+            btnLogout.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnLogout.ForeColor = Color.OliveDrab;
+            btnLogout.Location = new Point(467, 942);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(205, 48);
+            btnLogout.Size = new Size(88, 28);
             btnLogout.TabIndex = 31;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
