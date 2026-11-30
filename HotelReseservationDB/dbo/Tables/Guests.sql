@@ -1,6 +1,7 @@
 ﻿CREATE TABLE [dbo].[Guests] (
     [Id]                     INT            IDENTITY (1, 1) NOT NULL,
     [FirstName]              NVARCHAR (MAX) NOT NULL,
+    [MiddleName]             NVARCHAR (MAX) NOT NULL,
     [LastName]               NVARCHAR (MAX) NOT NULL,
     [Gender]                 NVARCHAR (MAX) NOT NULL,
     [DateOfBirth]            DATETIME2 (7)  NOT NULL,

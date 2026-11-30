@@ -34,6 +34,8 @@
             btnReservationStatus = new Button();
             btnReservation = new Button();
             panel1 = new Panel();
+            txtBoxLastName = new TextBox();
+            label14 = new Label();
             txtEmail = new TextBox();
             btnReserveGuest = new Button();
             txtBoxNumber = new TextBox();
@@ -50,7 +52,7 @@
             txtBoxEmergencyContact = new TextBox();
             dtpDateOfBirth = new DateTimePicker();
             cmbGender = new ComboBox();
-            txtBoxLastName = new TextBox();
+            txtBoxMiddleName = new TextBox();
             txtBoxAddress = new TextBox();
             txtBoxFirstName = new TextBox();
             label11 = new Label();
@@ -138,6 +140,8 @@
             // panel1
             // 
             panel1.BackColor = Color.White;
+            panel1.Controls.Add(txtBoxLastName);
+            panel1.Controls.Add(label14);
             panel1.Controls.Add(txtEmail);
             panel1.Controls.Add(btnReserveGuest);
             panel1.Controls.Add(txtBoxNumber);
@@ -154,7 +158,7 @@
             panel1.Controls.Add(txtBoxEmergencyContact);
             panel1.Controls.Add(dtpDateOfBirth);
             panel1.Controls.Add(cmbGender);
-            panel1.Controls.Add(txtBoxLastName);
+            panel1.Controls.Add(txtBoxMiddleName);
             panel1.Controls.Add(txtBoxAddress);
             panel1.Controls.Add(txtBoxFirstName);
             panel1.Controls.Add(label11);
@@ -165,16 +169,34 @@
             panel1.Controls.Add(label6);
             panel1.Controls.Add(label5);
             panel1.Controls.Add(label4);
-            panel1.Location = new Point(543, 205);
+            panel1.Location = new Point(467, 103);
             panel1.Name = "panel1";
-            panel1.Size = new Size(679, 800);
+            panel1.Size = new Size(679, 837);
             panel1.TabIndex = 17;
             panel1.Paint += panel1_Paint;
+            // 
+            // txtBoxLastName
+            // 
+            txtBoxLastName.Font = new Font("Segoe UI", 16.2F);
+            txtBoxLastName.Location = new Point(235, 145);
+            txtBoxLastName.Name = "txtBoxLastName";
+            txtBoxLastName.Size = new Size(421, 43);
+            txtBoxLastName.TabIndex = 30;
+            // 
+            // label14
+            // 
+            label14.AutoSize = true;
+            label14.Font = new Font("Segoe UI", 16.2F);
+            label14.Location = new Point(12, 145);
+            label14.Name = "label14";
+            label14.Size = new Size(153, 38);
+            label14.TabIndex = 29;
+            label14.Text = "Last Name:";
             // 
             // txtEmail
             // 
             txtEmail.Font = new Font("Segoe UI", 16.2F);
-            txtEmail.Location = new Point(235, 325);
+            txtEmail.Location = new Point(235, 373);
             txtEmail.Name = "txtEmail";
             txtEmail.Size = new Size(422, 43);
             txtEmail.TabIndex = 28;
@@ -184,7 +206,7 @@
             btnReserveGuest.BackColor = Color.OliveDrab;
             btnReserveGuest.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnReserveGuest.ForeColor = Color.White;
-            btnReserveGuest.Location = new Point(12, 754);
+            btnReserveGuest.Location = new Point(12, 797);
             btnReserveGuest.Name = "btnReserveGuest";
             btnReserveGuest.Size = new Size(647, 32);
             btnReserveGuest.TabIndex = 27;
@@ -194,7 +216,7 @@
             // txtBoxNumber
             // 
             txtBoxNumber.Font = new Font("Segoe UI", 16.2F);
-            txtBoxNumber.Location = new Point(235, 265);
+            txtBoxNumber.Location = new Point(235, 313);
             txtBoxNumber.Name = "txtBoxNumber";
             txtBoxNumber.Size = new Size(422, 43);
             txtBoxNumber.TabIndex = 26;
@@ -203,7 +225,7 @@
             // 
             label12.AutoSize = true;
             label12.Font = new Font("Segoe UI", 16.2F);
-            label12.Location = new Point(12, 325);
+            label12.Location = new Point(12, 373);
             label12.Name = "label12";
             label12.Size = new Size(89, 38);
             label12.TabIndex = 24;
@@ -213,7 +235,7 @@
             // 
             cmbIdType.Font = new Font("Segoe UI", 16.2F);
             cmbIdType.FormattingEnabled = true;
-            cmbIdType.Location = new Point(235, 445);
+            cmbIdType.Location = new Point(235, 493);
             cmbIdType.Name = "cmbIdType";
             cmbIdType.Size = new Size(205, 45);
             cmbIdType.TabIndex = 23;
@@ -222,7 +244,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 16.2F);
-            label3.Location = new Point(12, 445);
+            label3.Location = new Point(12, 493);
             label3.Name = "label3";
             label3.Size = new Size(177, 38);
             label3.TabIndex = 22;
@@ -231,7 +253,7 @@
             // txtIdNumber
             // 
             txtIdNumber.Font = new Font("Segoe UI", 16.2F);
-            txtIdNumber.Location = new Point(235, 505);
+            txtIdNumber.Location = new Point(235, 553);
             txtIdNumber.Name = "txtIdNumber";
             txtIdNumber.Size = new Size(422, 43);
             txtIdNumber.TabIndex = 21;
@@ -240,7 +262,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 16.2F);
-            label2.Location = new Point(12, 505);
+            label2.Location = new Point(12, 553);
             label2.Name = "label2";
             label2.Size = new Size(160, 38);
             label2.TabIndex = 20;
@@ -251,7 +273,7 @@
             btnClear.BackColor = Color.OliveDrab;
             btnClear.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnClear.ForeColor = Color.White;
-            btnClear.Location = new Point(423, 682);
+            btnClear.Location = new Point(423, 730);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(131, 66);
             btnClear.TabIndex = 19;
@@ -263,7 +285,7 @@
             btnDelete.BackColor = Color.OliveDrab;
             btnDelete.Font = new Font("Segoe UI", 16.2F);
             btnDelete.ForeColor = Color.White;
-            btnDelete.Location = new Point(286, 682);
+            btnDelete.Location = new Point(286, 730);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(131, 66);
             btnDelete.TabIndex = 18;
@@ -275,7 +297,7 @@
             btnUpdate.BackColor = Color.OliveDrab;
             btnUpdate.Font = new Font("Segoe UI", 16.2F);
             btnUpdate.ForeColor = Color.White;
-            btnUpdate.Location = new Point(149, 682);
+            btnUpdate.Location = new Point(149, 730);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(131, 66);
             btnUpdate.TabIndex = 17;
@@ -287,7 +309,7 @@
             btnAdd.BackColor = Color.OliveDrab;
             btnAdd.Font = new Font("Segoe UI", 16.2F);
             btnAdd.ForeColor = Color.White;
-            btnAdd.Location = new Point(12, 682);
+            btnAdd.Location = new Point(12, 730);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(131, 66);
             btnAdd.TabIndex = 16;
@@ -297,7 +319,7 @@
             // txtBoxEmergencyContactNumber
             // 
             txtBoxEmergencyContactNumber.Font = new Font("Segoe UI", 16.2F);
-            txtBoxEmergencyContactNumber.Location = new Point(397, 625);
+            txtBoxEmergencyContactNumber.Location = new Point(397, 673);
             txtBoxEmergencyContactNumber.Name = "txtBoxEmergencyContactNumber";
             txtBoxEmergencyContactNumber.Size = new Size(262, 43);
             txtBoxEmergencyContactNumber.TabIndex = 15;
@@ -305,7 +327,7 @@
             // txtBoxEmergencyContact
             // 
             txtBoxEmergencyContact.Font = new Font("Segoe UI", 16.2F);
-            txtBoxEmergencyContact.Location = new Point(395, 565);
+            txtBoxEmergencyContact.Location = new Point(395, 613);
             txtBoxEmergencyContact.Name = "txtBoxEmergencyContact";
             txtBoxEmergencyContact.Size = new Size(264, 43);
             txtBoxEmergencyContact.TabIndex = 14;
@@ -313,7 +335,7 @@
             // dtpDateOfBirth
             // 
             dtpDateOfBirth.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dtpDateOfBirth.Location = new Point(235, 145);
+            dtpDateOfBirth.Location = new Point(235, 205);
             dtpDateOfBirth.Name = "dtpDateOfBirth";
             dtpDateOfBirth.Size = new Size(423, 34);
             dtpDateOfBirth.TabIndex = 12;
@@ -322,23 +344,23 @@
             // 
             cmbGender.Font = new Font("Segoe UI", 16.2F);
             cmbGender.FormattingEnabled = true;
-            cmbGender.Location = new Point(235, 205);
+            cmbGender.Location = new Point(235, 253);
             cmbGender.Name = "cmbGender";
             cmbGender.Size = new Size(194, 45);
             cmbGender.TabIndex = 11;
             // 
-            // txtBoxLastName
+            // txtBoxMiddleName
             // 
-            txtBoxLastName.Font = new Font("Segoe UI", 16.2F);
-            txtBoxLastName.Location = new Point(235, 85);
-            txtBoxLastName.Name = "txtBoxLastName";
-            txtBoxLastName.Size = new Size(422, 43);
-            txtBoxLastName.TabIndex = 10;
+            txtBoxMiddleName.Font = new Font("Segoe UI", 16.2F);
+            txtBoxMiddleName.Location = new Point(325, 85);
+            txtBoxMiddleName.Name = "txtBoxMiddleName";
+            txtBoxMiddleName.Size = new Size(331, 43);
+            txtBoxMiddleName.TabIndex = 10;
             // 
             // txtBoxAddress
             // 
             txtBoxAddress.Font = new Font("Segoe UI", 16.2F);
-            txtBoxAddress.Location = new Point(235, 385);
+            txtBoxAddress.Location = new Point(235, 433);
             txtBoxAddress.Name = "txtBoxAddress";
             txtBoxAddress.Size = new Size(422, 43);
             txtBoxAddress.TabIndex = 9;
@@ -355,7 +377,7 @@
             // 
             label11.AutoSize = true;
             label11.Font = new Font("Segoe UI", 16.2F);
-            label11.Location = new Point(12, 625);
+            label11.Location = new Point(12, 673);
             label11.Name = "label11";
             label11.Size = new Size(357, 38);
             label11.TabIndex = 7;
@@ -365,7 +387,7 @@
             // 
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI", 16.2F);
-            label10.Location = new Point(12, 565);
+            label10.Location = new Point(12, 613);
             label10.Name = "label10";
             label10.Size = new Size(344, 38);
             label10.TabIndex = 6;
@@ -375,7 +397,7 @@
             // 
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI", 16.2F);
-            label9.Location = new Point(12, 385);
+            label9.Location = new Point(12, 433);
             label9.Name = "label9";
             label9.Size = new Size(122, 38);
             label9.TabIndex = 5;
@@ -385,7 +407,7 @@
             // 
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 16.2F);
-            label8.Location = new Point(12, 205);
+            label8.Location = new Point(12, 253);
             label8.Name = "label8";
             label8.Size = new Size(114, 38);
             label8.TabIndex = 4;
@@ -395,7 +417,7 @@
             // 
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 16.2F);
-            label7.Location = new Point(12, 265);
+            label7.Location = new Point(12, 313);
             label7.Name = "label7";
             label7.Size = new Size(212, 38);
             label7.TabIndex = 3;
@@ -405,7 +427,7 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 16.2F);
-            label6.Location = new Point(12, 145);
+            label6.Location = new Point(12, 205);
             label6.Name = "label6";
             label6.Size = new Size(180, 38);
             label6.TabIndex = 2;
@@ -417,9 +439,9 @@
             label5.Font = new Font("Segoe UI", 16.2F);
             label5.Location = new Point(12, 85);
             label5.Name = "label5";
-            label5.Size = new Size(153, 38);
+            label5.Size = new Size(308, 38);
             label5.TabIndex = 1;
-            label5.Text = "Last Name:";
+            label5.Text = "Middle Name(optional):";
             // 
             // label4
             // 
@@ -448,7 +470,7 @@
             panel2.Controls.Add(btnSearch);
             panel2.Controls.Add(txtSearchGuest);
             panel2.Controls.Add(dgvGuests);
-            panel2.Location = new Point(1228, 205);
+            panel2.Location = new Point(1152, 103);
             panel2.Name = "panel2";
             panel2.Size = new Size(647, 800);
             panel2.TabIndex = 20;
@@ -505,12 +527,12 @@
             // 
             // btnLogout
             // 
-            btnLogout.BackColor = Color.OliveDrab;
-            btnLogout.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(1657, 151);
+            btnLogout.BackColor = Color.White;
+            btnLogout.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnLogout.ForeColor = Color.OliveDrab;
+            btnLogout.Location = new Point(467, 946);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(205, 48);
+            btnLogout.Size = new Size(88, 28);
             btnLogout.TabIndex = 23;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
@@ -570,7 +592,7 @@
         private Label label8;
         private Label label7;
         private ComboBox cmbGender;
-        private TextBox txtBoxLastName;
+        private TextBox txtBoxMiddleName;
         private TextBox txtBoxAddress;
         private TextBox txtBoxFirstName;
         private TextBox txtBoxEmergencyContactNumber;
@@ -598,5 +620,7 @@
         private Label label13;
         private ListBox lstGuestHistory;
         private TextBox txtEmail;
+        private Label label14;
+        private TextBox txtBoxLastName;
     }
 }

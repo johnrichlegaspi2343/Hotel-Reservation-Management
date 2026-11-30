@@ -6,6 +6,7 @@ namespace Model
     {
         public int Id { get; set; }
         public string FirstName { get; set; } = "";
+        public string MiddleName { get; set; } = "";   // optional
         public string LastName { get; set; } = "";
         public string Gender { get; set; } = "";
         public DateTime DateOfBirth { get; set; }
@@ -28,10 +29,17 @@ namespace Model
             get { return "GST-" + Id.ToString("000"); }
         }
 
+        // Hal. "Juan D. Cruz" (walang initial kung walang middle name)
         [NotMapped]
         public string FullName
         {
-            get { return FirstName + " " + LastName; }
+            get
+            {
+                if (MiddleName.Trim() == "")
+                    return FirstName + " " + LastName;
+
+                return FirstName + " " + MiddleName.Trim().Substring(0, 1).ToUpper() + ". " + LastName;
+            }
         }
     }
 }

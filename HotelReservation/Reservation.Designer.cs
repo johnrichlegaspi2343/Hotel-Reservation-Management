@@ -28,11 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            btnGuests = new Button();
-            btnReservation = new Button();
-            btnReservationStatus = new Button();
-            btnCheckInCheckOut = new Button();
-            btnBillingPayment = new Button();
             label1 = new Label();
             panel1 = new Panel();
             lblDownpayment = new Label();
@@ -72,72 +67,17 @@
             label4 = new Label();
             label3 = new Label();
             label2 = new Label();
-            lblUser = new Label();
             btnLogout = new Button();
+            btnAvailability = new Button();
+            btnBillingPayment = new Button();
+            btnCheckInCheckOut = new Button();
+            btnReservationStatus = new Button();
+            btnReservation = new Button();
+            btnGuests = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSelectedRooms).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudGuests).BeginInit();
             SuspendLayout();
-            // 
-            // btnGuests
-            // 
-            btnGuests.BackColor = Color.OliveDrab;
-            btnGuests.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold);
-            btnGuests.ForeColor = Color.White;
-            btnGuests.Location = new Point(79, 208);
-            btnGuests.Name = "btnGuests";
-            btnGuests.Size = new Size(364, 82);
-            btnGuests.TabIndex = 4;
-            btnGuests.Text = "Guest's Information";
-            btnGuests.UseVisualStyleBackColor = false;
-            // 
-            // btnReservation
-            // 
-            btnReservation.BackColor = Color.DarkOliveGreen;
-            btnReservation.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnReservation.ForeColor = Color.White;
-            btnReservation.Location = new Point(79, 312);
-            btnReservation.Name = "btnReservation";
-            btnReservation.Size = new Size(364, 82);
-            btnReservation.TabIndex = 6;
-            btnReservation.Text = "Reservation";
-            btnReservation.UseVisualStyleBackColor = false;
-            // 
-            // btnReservationStatus
-            // 
-            btnReservationStatus.BackColor = Color.OliveDrab;
-            btnReservationStatus.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold);
-            btnReservationStatus.ForeColor = Color.White;
-            btnReservationStatus.Location = new Point(79, 434);
-            btnReservationStatus.Name = "btnReservationStatus";
-            btnReservationStatus.Size = new Size(364, 82);
-            btnReservationStatus.TabIndex = 7;
-            btnReservationStatus.Text = "Reservation Status";
-            btnReservationStatus.UseVisualStyleBackColor = false;
-            // 
-            // btnCheckInCheckOut
-            // 
-            btnCheckInCheckOut.BackColor = Color.OliveDrab;
-            btnCheckInCheckOut.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold);
-            btnCheckInCheckOut.ForeColor = Color.White;
-            btnCheckInCheckOut.Location = new Point(79, 549);
-            btnCheckInCheckOut.Name = "btnCheckInCheckOut";
-            btnCheckInCheckOut.Size = new Size(364, 82);
-            btnCheckInCheckOut.TabIndex = 8;
-            btnCheckInCheckOut.Text = "Check-In / Check-Out";
-            btnCheckInCheckOut.UseVisualStyleBackColor = false;
-            // 
-            // btnBillingPayment
-            // 
-            btnBillingPayment.BackColor = Color.OliveDrab;
-            btnBillingPayment.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold);
-            btnBillingPayment.ForeColor = Color.White;
-            btnBillingPayment.Location = new Point(79, 660);
-            btnBillingPayment.Name = "btnBillingPayment";
-            btnBillingPayment.Size = new Size(364, 82);
-            btnBillingPayment.TabIndex = 9;
-            btnBillingPayment.Text = "Billing Payment";
-            btnBillingPayment.UseVisualStyleBackColor = false;
             // 
             // label1
             // 
@@ -191,7 +131,7 @@
             panel1.Controls.Add(label3);
             panel1.Controls.Add(label2);
             panel1.ForeColor = SystemColors.ButtonHighlight;
-            panel1.Location = new Point(543, 205);
+            panel1.Location = new Point(467, 136);
             panel1.Name = "panel1";
             panel1.Size = new Size(1319, 800);
             panel1.TabIndex = 11;
@@ -580,28 +520,89 @@
             label2.Text = "Guest Information Section:";
             label2.Click += label2_Click;
             // 
-            // lblUser
-            // 
-            lblUser.AutoSize = true;
-            lblUser.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold);
-            lblUser.ForeColor = SystemColors.ButtonHighlight;
-            lblUser.Location = new Point(1540, 128);
-            lblUser.Name = "lblUser";
-            lblUser.Size = new Size(128, 38);
-            lblUser.TabIndex = 12;
-            lblUser.Text = "< user >";
-            // 
             // btnLogout
             // 
             btnLogout.BackColor = Color.White;
-            btnLogout.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLogout.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnLogout.ForeColor = Color.OliveDrab;
-            btnLogout.Location = new Point(1688, 122);
+            btnLogout.Location = new Point(467, 942);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(148, 49);
+            btnLogout.Size = new Size(88, 28);
             btnLogout.TabIndex = 13;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
+            // 
+            // btnAvailability
+            // 
+            btnAvailability.BackColor = Color.OliveDrab;
+            btnAvailability.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btnAvailability.ForeColor = Color.White;
+            btnAvailability.Location = new Point(79, 208);
+            btnAvailability.Name = "btnAvailability";
+            btnAvailability.Size = new Size(364, 82);
+            btnAvailability.TabIndex = 30;
+            btnAvailability.Text = "Room Availability";
+            btnAvailability.UseVisualStyleBackColor = false;
+            // 
+            // btnBillingPayment
+            // 
+            btnBillingPayment.BackColor = Color.OliveDrab;
+            btnBillingPayment.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btnBillingPayment.ForeColor = Color.White;
+            btnBillingPayment.Location = new Point(79, 728);
+            btnBillingPayment.Name = "btnBillingPayment";
+            btnBillingPayment.Size = new Size(364, 82);
+            btnBillingPayment.TabIndex = 29;
+            btnBillingPayment.Text = "Billing / Payment";
+            btnBillingPayment.UseVisualStyleBackColor = false;
+            // 
+            // btnCheckInCheckOut
+            // 
+            btnCheckInCheckOut.BackColor = Color.OliveDrab;
+            btnCheckInCheckOut.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btnCheckInCheckOut.ForeColor = Color.White;
+            btnCheckInCheckOut.Location = new Point(79, 624);
+            btnCheckInCheckOut.Name = "btnCheckInCheckOut";
+            btnCheckInCheckOut.Size = new Size(364, 82);
+            btnCheckInCheckOut.TabIndex = 28;
+            btnCheckInCheckOut.Text = "Check-In / Check-Out";
+            btnCheckInCheckOut.UseVisualStyleBackColor = false;
+            // 
+            // btnReservationStatus
+            // 
+            btnReservationStatus.BackColor = Color.OliveDrab;
+            btnReservationStatus.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btnReservationStatus.ForeColor = Color.White;
+            btnReservationStatus.Location = new Point(79, 520);
+            btnReservationStatus.Name = "btnReservationStatus";
+            btnReservationStatus.Size = new Size(364, 82);
+            btnReservationStatus.TabIndex = 27;
+            btnReservationStatus.Text = "Manage Reservation";
+            btnReservationStatus.UseVisualStyleBackColor = false;
+            // 
+            // btnReservation
+            // 
+            btnReservation.BackColor = Color.DarkOliveGreen;
+            btnReservation.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btnReservation.ForeColor = Color.White;
+            btnReservation.Location = new Point(79, 416);
+            btnReservation.Name = "btnReservation";
+            btnReservation.Size = new Size(364, 82);
+            btnReservation.TabIndex = 26;
+            btnReservation.Text = "Reservation";
+            btnReservation.UseVisualStyleBackColor = false;
+            // 
+            // btnGuests
+            // 
+            btnGuests.BackColor = Color.OliveDrab;
+            btnGuests.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            btnGuests.ForeColor = Color.White;
+            btnGuests.Location = new Point(79, 312);
+            btnGuests.Name = "btnGuests";
+            btnGuests.Size = new Size(364, 82);
+            btnGuests.TabIndex = 25;
+            btnGuests.Text = " Guest's Information";
+            btnGuests.UseVisualStyleBackColor = false;
             // 
             // Reservation
             // 
@@ -609,15 +610,15 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.OliveDrab;
             ClientSize = new Size(1902, 1033);
-            Controls.Add(btnLogout);
-            Controls.Add(lblUser);
-            Controls.Add(panel1);
-            Controls.Add(label1);
+            Controls.Add(btnAvailability);
             Controls.Add(btnBillingPayment);
             Controls.Add(btnCheckInCheckOut);
             Controls.Add(btnReservationStatus);
             Controls.Add(btnReservation);
             Controls.Add(btnGuests);
+            Controls.Add(btnLogout);
+            Controls.Add(panel1);
+            Controls.Add(label1);
             Name = "Reservation";
             Text = "Reservation";
             panel1.ResumeLayout(false);
@@ -629,12 +630,6 @@
         }
 
         #endregion
-
-        private Button btnGuests;
-        private Button btnReservation;
-        private Button btnReservationStatus;
-        private Button btnCheckInCheckOut;
-        private Button btnBillingPayment;
         private Label label1;
         private Panel panel1;
         private Label label2;
@@ -657,7 +652,6 @@
         private Button btnProceed;
         private Button btnClear;
         private TextBox txtNights;
-        private Label lblUser;
         private Button btnLogout;
         private DateTimePicker dtpCheckOut;
         private DateTimePicker dtpCheckIn;
@@ -676,5 +670,11 @@
         private Button btnRemoveRoom;
         private Label lblDownpayment;
         private Label lblCapacity;
+        private Button btnAvailability;
+        private Button btnBillingPayment;
+        private Button btnCheckInCheckOut;
+        private Button btnReservationStatus;
+        private Button btnReservation;
+        private Button btnGuests;
     }
 }

@@ -35,6 +35,7 @@ namespace BusinessLogic.Repository
                 {
                     string w = word;
                     query = query.Where(g => g.FirstName.Contains(w) ||
+                                             g.MiddleName.Contains(w) ||
                                              g.LastName.Contains(w) ||
                                              g.ContactNumber.Contains(w) ||
                                              g.IdNumber.Contains(w));
@@ -86,6 +87,7 @@ namespace BusinessLogic.Repository
                 if (guest != null)
                 {
                     guest.FirstName = updated.FirstName;
+                    guest.MiddleName = updated.MiddleName;
                     guest.LastName = updated.LastName;
                     guest.Gender = updated.Gender;
                     guest.DateOfBirth = updated.DateOfBirth;
