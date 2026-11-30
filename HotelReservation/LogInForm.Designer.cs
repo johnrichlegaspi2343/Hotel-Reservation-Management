@@ -35,7 +35,7 @@
             txtUsername = new TextBox();
             txtPassword = new TextBox();
             btnLogin = new Button();
-            chkShowPassword = new CheckBox();
+            btnShowPassword = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -107,16 +107,16 @@
             btnLogin.UseVisualStyleBackColor = false;
             btnLogin.Click += btnLogin_Click;
             // 
-            // chkShowPassword
+            // btnShowPassword
             // 
-            chkShowPassword.AutoSize = true;
-            chkShowPassword.Font = new Font("Segoe UI", 12F);
-            chkShowPassword.Location = new Point(1315, 622);
-            chkShowPassword.Name = "chkShowPassword";
-            chkShowPassword.Size = new Size(168, 32);
-            chkShowPassword.TabIndex = 7;
-            chkShowPassword.Text = "Show Password";
-            chkShowPassword.UseVisualStyleBackColor = true;
+            btnShowPassword.BackColor = Color.Transparent;
+            btnShowPassword.Location = new Point(1447, 573);
+            btnShowPassword.Name = "btnShowPassword";
+            btnShowPassword.Size = new Size(36, 43);
+            btnShowPassword.TabIndex = 8;
+            btnShowPassword.Text = "👁";
+            btnShowPassword.UseVisualStyleBackColor = false;
+            btnShowPassword.Click += btnShowPassword_Click;
             // 
             // frmLogIn
             // 
@@ -124,7 +124,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.OliveDrab;
             ClientSize = new Size(1902, 1033);
-            Controls.Add(chkShowPassword);
+            Controls.Add(btnShowPassword);
             Controls.Add(label1);
             Controls.Add(btnLogin);
             Controls.Add(txtPassword);
@@ -149,6 +149,6 @@
         private TextBox txtUsername;
         private TextBox txtPassword;
         private Button btnLogin;
-        private CheckBox chkShowPassword;
+        private Button btnShowPassword;
     }
 }

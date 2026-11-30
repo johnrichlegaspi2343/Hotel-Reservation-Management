@@ -16,11 +16,8 @@ namespace HotelReservation
         public frmLogIn()
         {
             InitializeComponent();
-            txtPassword.UseSystemPasswordChar = true;
-            this.AcceptButton = btnLogin;
-
-            // Show Password checkbox
-            chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
+            txtPassword.UseSystemPasswordChar = true;   // naka-dots ang password sa simula
+            this.AcceptButton = btnLogin;               // Enter = Login
 
             try
             {
@@ -34,17 +31,10 @@ namespace HotelReservation
             }
         }
 
-        // Kapag naka-check, makikita ang password. Kapag hindi, naka-dots ulit.
-        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
+        // Eye button: bawat click, pinapalitan kung nakatago o kita ang password
+        private void btnShowPassword_Click(object sender, EventArgs e)
         {
-            if (chkShowPassword.Checked)
-            {
-                txtPassword.UseSystemPasswordChar = false;
-            }
-            else
-            {
-                txtPassword.UseSystemPasswordChar = true;
-            }
+            txtPassword.UseSystemPasswordChar = !txtPassword.UseSystemPasswordChar;
         }
 
         // Tinatawag kapag nag-logout, para malinis ulit ang login screen
@@ -52,7 +42,7 @@ namespace HotelReservation
         {
             txtUsername.Clear();
             txtPassword.Clear();
-            chkShowPassword.Checked = false;   // itago ulit ang password
+            txtPassword.UseSystemPasswordChar = true;   // itago ulit ang password
             txtUsername.Focus();
         }
 
@@ -86,14 +76,14 @@ namespace HotelReservation
             }
         }
 
+        // HUWAG BURAHIN: naka-connect ang mga ito sa Designer.
+        // Kapag binura, magkaka-error sa .Designer.cs.
         private void pictureBox1_Click(object sender, EventArgs e)
         {
-
         }
 
         private void frmLogIn_Load(object sender, EventArgs e)
         {
-
         }
     }
 }
