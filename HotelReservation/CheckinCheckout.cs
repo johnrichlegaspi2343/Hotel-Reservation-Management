@@ -356,15 +356,10 @@ namespace HotelReservation
 
             try
             {
-                decimal earlyFee = reservationController.CheckIn(currentReservation.Id);
+                reservationController.CheckIn(currentReservation.Id);
 
                 string message = "Guest checked in.\nRoom/s " + currentReservation.RoomNumbers + " are now Occupied." +
                     "\nSecurity deposit received: P" + deposit.ToString("N2");
-                if (earlyFee > 0)
-                {
-                    message += "\n\nEarly check-in (before " + HotelPolicy.CheckInTimeText + ")." +
-                               "\nEarly check-in fee of P" + earlyFee.ToString("N2") + " was added to the bill.";
-                }
                 MessageBox.Show(message, "Check-In", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 ReloadReservation();

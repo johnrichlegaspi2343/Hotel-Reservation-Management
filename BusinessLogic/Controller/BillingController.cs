@@ -205,7 +205,8 @@ namespace BusinessLogic.Controller
                 receipt += c.Description + ": P" + c.Amount.ToString("N2") + "\n";
             }
 
-            receipt += "Early/Late Fee: P" + r.ExtraCharges.ToString("N2") + "\n";
+            if (r.LateCheckOutFee > 0)
+                receipt += "Late Check-Out Fee: P" + r.LateCheckOutFee.ToString("N2") + "\n";
             receipt += "--------------------------------\n";
             receipt += "Total Bill: P" + r.TotalBill.ToString("N2") + "\n";
             receipt += "Amount Paid: P" + payment.Amount.ToString("N2") + " (" + payment.PaymentMethod + ")\n";

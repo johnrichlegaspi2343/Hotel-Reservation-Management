@@ -7,7 +7,6 @@
     [NumberOfGuests]  INT             NOT NULL,
     [ActualCheckIn]   DATETIME2 (7)   NULL,
     [ActualCheckOut]  DATETIME2 (7)   NULL,
-    [EarlyCheckInFee] DECIMAL (10, 2) NOT NULL,
     [LateCheckOutFee] DECIMAL (10, 2) NOT NULL,
     [SecurityDeposit] DECIMAL (10, 2) NOT NULL,
     [RefundAmount]    DECIMAL (10, 2) NOT NULL,

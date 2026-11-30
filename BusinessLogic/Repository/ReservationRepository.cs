@@ -177,15 +177,14 @@ namespace BusinessLogic.Repository
             }
         }
 
-        // I-save ang early check-in fee at late check-out fee
-        public void UpdateFees(int id, decimal earlyCheckInFee, decimal lateCheckOutFee)
+        // I-save ang late check-out fee
+        public void UpdateLateCheckOutFee(int id, decimal lateCheckOutFee)
         {
             using (var db = new AppDBContext())
             {
                 Reservation? reservation = db.Reservations.Find(id);
                 if (reservation != null)
                 {
-                    reservation.EarlyCheckInFee = earlyCheckInFee;
                     reservation.LateCheckOutFee = lateCheckOutFee;
                     db.SaveChanges();
                 }

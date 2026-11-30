@@ -1,10 +1,16 @@
 ﻿using System.Drawing.Printing;
+using BusinessLogic.Controller;
 using Model;
 
 namespace HotelReservation
 {
+    // PAYMENT RECEIPT: resibo ng isang bayad.
+    // Lahat ng detalye ay galing sa database (reservation, rooms, charges, payments).
     public partial class PaymentReceipt : Form
     {
+        private BillingController billingController = new BillingController();
+
+        // Text na ipi-print (galing sa BillingController.GetReceipt)
         private string receiptText = "";
 
         // Kailangan ng designer ito, huwag burahin
@@ -16,52 +22,131 @@ namespace HotelReservation
         // Ginagamit ng BillingPayment pagkatapos magbayad
         public PaymentReceipt(Payment payment, Model.Reservation r) : this()
         {
-            lblTransactionId.Text = payment.TransactionId;
-            lblDate.Text = payment.PaymentDate.ToString("MM/dd/yyyy hh:mm tt");
-            lblGuest.Text = r.Guest?.FullName + " (" + r.Guest?.GuestCode + ")";
-            lblReservationId.Text = r.ReservationCode;
-            lblRoom.Text = r.Room?.RoomNumber + " (" + r.Room?.RoomTypeName + ")";
-            lblRoomCharges.Text = "P" + r.RoomCharges.ToString("N2");
-            lblServiceCharges.Text = "P" + r.ExtraCharges.ToString("N2");     // Early/Late Fee
-            lblServiceCharges.Text = "P0.00";
-            lblTotalBill.Text = "P" + r.TotalBill.ToString("N2");
-            lblAmountPaid.Text = "P" + payment.Amount.ToString("N2");
-            lblPaymentMethod.Text = payment.PaymentMethod;
-            lblRemainingBalance.Text = "P" + r.Balance.ToString("N2");
-
-            // Text na ipi-print
-            receiptText = "HOTEL RESERVATION\n" +
-                          "PAYMENT RECEIPT\n" +
-                          "--------------------------------\n" +
-                          "Transaction ID: " + lblTransactionId.Text + "\n" +
-                          "Date: " + lblDate.Text + "\n" +
-                          "Guest: " + lblGuest.Text + "\n" +
-                          "Reservation ID: " + lblReservationId.Text + "\n" +
-                          "Room: " + lblRoom.Text + "\n" +
-                          "--------------------------------\n" +
-                          "Room Charges: " + lblRoomCharges.Text + "\n" +
-                          "Early/Late Fee: " + lblServiceCharges.Text + "\n" +
-                          "Total Bill: " + lblTotalBill.Text + "\n" +
-                          "Amount Paid: " + lblAmountPaid.Text + "\n" +
-                          "Payment Method: " + lblPaymentMethod.Text + "\n" +
-                          "Remaining Balance: " + lblRemainingBalance.Text + "\n" +
-                          "--------------------------------\n" +
-                          "Thank you for your stay!";
-
             btnPrint.Click += btnPrint_Click;
             btnClose.Click += btnClose_Click;
+
+            ShowDetails(payment, r);
+            ShowItems(r);
+            ShowTotals(payment, r);
+
+            // Parehong laman ang ipi-print
+            try
+            {
+                receiptText = billingController.GetReceipt(payment.Id);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Receipt", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
-        // Print Preview ng resibo
-        private void btnPrint_Click(object sender, EventArgs e)
+        // ================= DETAILS =================
+
+        private void ShowDetails(Payment payment, Model.Reservation r)
         {
+            lblTransactionId.Text = payment.TransactionId;
+            lblDate.Text = payment.PaymentDate.ToString("MM/dd/yyyy hh:mm tt");
+            lblCashier.Text = payment.ProcessedBy;
+            lblReservationId.Text = r.ReservationCode;
+
+            if (r.Guest != null)
+            {
+                lblGuest.Text = r.Guest.FullName + " (" + r.Guest.GuestCode + ")";
+                lblValidId.Text = r.Guest.IdType + " - " + r.Guest.IdNumber;
+            }
+
+            lblCheckIn.Text = r.ExpectedCheckIn.ToString("MM/dd/yyyy hh:mm tt");
+            lblCheckOut.Text = r.ExpectedCheckOut.ToString("MM/dd/yyyy hh:mm tt");
+            lblNights.Text = r.Nights.ToString();
+            lblGuestCount.Text = r.NumberOfGuests.ToString();
+        }
+
+        // ================= TABLE =================
+
+        // Bawat room, bawat additional charge, at late check-out fee
+        private void ShowItems(Model.Reservation r)
+        {
+            dgvItems.Columns.Clear();
+            dgvItems.Columns.Add("colDescription", "Description");
+            dgvItems.Columns.Add("colQty", "Qty / Nights");
+            dgvItems.Columns.Add("colRate", "Rate");
+            dgvItems.Columns.Add("colAmount", "Amount");
+
+            dgvItems.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvItems.Columns["colDescription"].FillWeight = 200;
+            dgvItems.Columns["colRate"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dgvItems.Columns["colAmount"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dgvItems.ReadOnly = true;
+            dgvItems.AllowUserToAddRows = false;
+            dgvItems.AllowUserToDeleteRows = false;
+            dgvItems.RowHeadersVisible = false;
+            dgvItems.BackgroundColor = Color.White;
+            dgvItems.Font = new Font("Segoe UI", 11);
+            dgvItems.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+
+            dgvItems.Rows.Clear();
+
+            // Rooms: rate noong nag-book x ilang gabi
+            foreach (ReservationRoom rr in r.Rooms)
+            {
+                string roomName = "Room " + rr.Room?.RoomNumber + " (" + rr.Room?.RoomTypeName + ")";
+                decimal amount = rr.RoomRate * r.Nights;
+                dgvItems.Rows.Add(roomName, r.Nights, rr.RoomRate.ToString("N2"), amount.ToString("N2"));
+            }
+
+            // Additional charges (extra bed, room service, sira, atbp.)
+            foreach (Charge c in r.Charges)
+            {
+                dgvItems.Rows.Add(c.Description, 1, c.Amount.ToString("N2"), c.Amount.ToString("N2"));
+            }
+
+            // Late check-out fee (kung meron)
+            if (r.ExtraCharges > 0)
+            {
+                dgvItems.Rows.Add("Late Check-Out Fee", "-", "-", r.ExtraCharges.ToString("N2"));
+            }
+
+            dgvItems.ClearSelection();
+        }
+
+        // ================= TOTALS =================
+
+        private void ShowTotals(Payment payment, Model.Reservation r)
+        {
+            lblPaymentMethod.Text = payment.PaymentMethod;
+            lblDeposit.Text = "P" + r.SecurityDeposit.ToString("N2");
+            lblPaymentStatus.Text = r.PaymentStatus;
+
+            lblTotalBill.Text = "P" + r.TotalBill.ToString("N2");
+            lblAmountPaid.Text = "P" + payment.Amount.ToString("N2");
+            lblTotalPaid.Text = "P" + r.AmountPaid.ToString("N2");
+            lblRemainingBalance.Text = "P" + r.Balance.ToString("N2");
+
+            // Pula kapag may balance pa, berde kapag bayad na
+            if (r.Balance > 0)
+                lblRemainingBalance.ForeColor = Color.Firebrick;
+            else
+                lblRemainingBalance.ForeColor = Color.ForestGreen;
+        }
+
+        // ================= BUTTONS =================
+
+        // Print Preview ng resibo
+        private void btnPrint_Click(object? sender, EventArgs e)
+        {
+            if (receiptText == "")
+            {
+                MessageBox.Show("Nothing to print.", "Print", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
             PrintDocument document = new PrintDocument();
             document.PrintPage += Document_PrintPage;
 
             PrintPreviewDialog preview = new PrintPreviewDialog();
             preview.Document = document;
             preview.Width = 800;
-            preview.Height = 700;
+            preview.Height = 900;
             preview.ShowDialog();
         }
 
@@ -69,10 +154,10 @@ namespace HotelReservation
         private void Document_PrintPage(object sender, PrintPageEventArgs e)
         {
             Font font = new Font("Consolas", 11);
-            e.Graphics.DrawString(receiptText, font, Brushes.Black, 50, 50);
+            e.Graphics!.DrawString(receiptText, font, Brushes.Black, 50, 50);
         }
 
-        private void btnClose_Click(object sender, EventArgs e)
+        private void btnClose_Click(object? sender, EventArgs e)
         {
             this.Close();
         }
