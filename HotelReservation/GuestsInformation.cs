@@ -33,7 +33,7 @@ namespace HotelReservation
             // Textbox rules: hindi tatanggapin ang maling key habang nagta-type
             txtBoxFirstName.KeyPress += NameOnly_KeyPress;
             txtBoxMiddleName.KeyPress += NameOnly_KeyPress;
-            txtBoxMiddleName.KeyPress += NameOnly_KeyPress;
+            txtBoxLastName.KeyPress += NameOnly_KeyPress;
             txtBoxEmergencyContact.KeyPress += NameOnly_KeyPress;
             txtBoxNumber.KeyPress += DigitsOnly_KeyPress;
             txtBoxEmergencyContactNumber.KeyPress += DigitsOnly_KeyPress;
@@ -83,7 +83,7 @@ namespace HotelReservation
             txtIdNumber.MaxLength = 20;
             txtBoxFirstName.MaxLength = 50;
             txtBoxMiddleName.MaxLength = 50;
-            txtBoxMiddleName.MaxLength = 50;
+            txtBoxLastName.MaxLength = 50;
 
             txtSearchGuest.PlaceholderText = "Guest ID, name, contact, ID no.";
 
@@ -139,7 +139,7 @@ namespace HotelReservation
             guest.Id = selectedGuestId;
             guest.FirstName = txtBoxFirstName.Text.Trim();
             guest.MiddleName = txtBoxMiddleName.Text.Trim();
-            guest.LastName = txtBoxMiddleName.Text.Trim();
+            guest.LastName = txtBoxLastName.Text.Trim();
             guest.Gender = cmbGender.Text;
             guest.DateOfBirth = dtpDateOfBirth.Value;
             guest.ContactNumber = txtBoxNumber.Text.Trim();
@@ -177,7 +177,7 @@ namespace HotelReservation
             selectedGuestId = 0;
             txtBoxFirstName.Clear();
             txtBoxMiddleName.Clear();
-            txtBoxMiddleName.Clear();
+            txtBoxLastName.Clear();
             cmbGender.SelectedIndex = -1;
             dtpDateOfBirth.Value = DateTime.Today.AddYears(-HotelPolicy.MinGuestAge);
             txtBoxNumber.Clear();
