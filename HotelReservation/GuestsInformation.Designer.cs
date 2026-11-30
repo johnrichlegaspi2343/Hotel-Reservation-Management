@@ -36,7 +36,7 @@
             panel1 = new Panel();
             txtEmail = new TextBox();
             btnReserveGuest = new Button();
-            textBox3 = new TextBox();
+            txtBoxNumber = new TextBox();
             label12 = new Label();
             cmbIdType = new ComboBox();
             label3 = new Label();
@@ -140,7 +140,7 @@
             panel1.BackColor = Color.White;
             panel1.Controls.Add(txtEmail);
             panel1.Controls.Add(btnReserveGuest);
-            panel1.Controls.Add(textBox3);
+            panel1.Controls.Add(txtBoxNumber);
             panel1.Controls.Add(label12);
             panel1.Controls.Add(cmbIdType);
             panel1.Controls.Add(label3);
@@ -191,13 +191,13 @@
             btnReserveGuest.Text = "R e s e r v e    f o r    t h i s     G u e s t";
             btnReserveGuest.UseVisualStyleBackColor = false;
             // 
-            // textBox3
+            // txtBoxNumber
             // 
-            textBox3.Font = new Font("Segoe UI", 16.2F);
-            textBox3.Location = new Point(235, 265);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(422, 43);
-            textBox3.TabIndex = 26;
+            txtBoxNumber.Font = new Font("Segoe UI", 16.2F);
+            txtBoxNumber.Location = new Point(235, 265);
+            txtBoxNumber.Name = "txtBoxNumber";
+            txtBoxNumber.Size = new Size(422, 43);
+            txtBoxNumber.TabIndex = 26;
             // 
             // label12
             // 
@@ -346,7 +346,7 @@
             // txtBoxFirstName
             // 
             txtBoxFirstName.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtBoxFirstName.Location = new Point(237, 25);
+            txtBoxFirstName.Location = new Point(235, 25);
             txtBoxFirstName.Name = "txtBoxFirstName";
             txtBoxFirstName.Size = new Size(422, 43);
             txtBoxFirstName.TabIndex = 8;
@@ -575,7 +575,6 @@
         private TextBox txtBoxFirstName;
         private TextBox txtBoxEmergencyContactNumber;
         private TextBox txtBoxEmergencyContact;
-        private TextBox txtBoxNumber;
         private DateTimePicker dtpDateOfBirth;
         private Button btnAdd;
         private Button btnClear;
@@ -594,7 +593,7 @@
         private Label label12;
         private ComboBox cmbIdType;
         private Label label3;
-        private TextBox textBox3;
+        private TextBox txtBoxNumber;
         private Button btnReserveGuest;
         private Label label13;
         private ListBox lstGuestHistory;
