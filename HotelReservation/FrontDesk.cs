@@ -167,11 +167,12 @@ namespace HotelReservation
                 result.Add(room);
             }
 
-            ShowRooms(result, false);
+            ShowRooms(result, null);
         }
 
-        // Nilalagay sa table. forDates = true kapag galing sa Check Dates
-        private void ShowRooms(List<Room> rooms, bool forDates)
+        // Nilalagay sa table.
+        // dateStatus = status ng room sa napiling petsa (galing sa Check Dates); null = status ngayong araw
+        private void ShowRooms(List<Room> rooms, Dictionary<int, string>? dateStatus)
         {
             dgvRooms.Rows.Clear();
 
@@ -179,11 +180,15 @@ namespace HotelReservation
             {
                 int maxGuests = room.RoomType != null ? room.RoomType.MaxGuests : 0;
 
-                // Sa Check Dates, "Available" ang ipinapakita kasi bakante ito sa petsang pinili
+                // Sa Check Dates: Reserved o Occupied kung may booking sa petsang pinili,
+                // Maintenance kung naka-maintenance, at Available kung bakante
                 string status = room.Status;
-                if (forDates)
+                if (dateStatus != null && room.Status != "Maintenance")
                 {
-                    status = "Available";
+                    if (dateStatus.ContainsKey(room.Id))
+                        status = dateStatus[room.Id];
+                    else
+                        status = "Available";
                 }
 
                 int index = dgvRooms.Rows.Add(room.RoomNumber, room.RoomTypeName, room.BedSize,
@@ -248,33 +253,41 @@ namespace HotelReservation
             try
             {
                 // May validation na dito (past date, check-out, max 30 nights)
-                List<Room> available = reservationController.GetAvailableRooms(
-                    dtpCheckIn.Value.Date, dtpCheckOut.Value.Date, 0);
+                Dictionary<int, string> dateStatus = reservationController.GetRoomStatusForDates(
+                    dtpCheckIn.Value.Date, dtpCheckOut.Value.Date);
+
+                allRooms = roomController.GetRooms();
 
                 int guests = (int)nudGuests.Value;
                 string type = cmbRoomType.Text;
                 List<Room> result = new List<Room>();
+                int availableCount = 0;
 
-                foreach (Room room in available)
+                // Lahat ng room na kasya ang guests at tugma sa room type (kahit naka-book)
+                foreach (Room room in allRooms)
                 {
                     int maxGuests = room.RoomType != null ? room.RoomType.MaxGuests : 0;
                     if (maxGuests < guests) continue;
                     if (type != "" && type != "All" && room.RoomTypeName != type) continue;
 
                     result.Add(room);
+                    if (room.Status != "Maintenance" && !dateStatus.ContainsKey(room.Id))
+                        availableCount++;
                 }
 
                 if (result.Count == 0)
                 {
-                    throw new Exception("No available rooms for " + guests + " guest(s) on the selected dates.");
+                    throw new Exception("No room can fit " + guests + " guest(s). Please add another room in Reservation.");
                 }
 
-                ShowRooms(result, true);
+                ShowRooms(result, dateStatus);
 
                 int nights = (dtpCheckOut.Value.Date - dtpCheckIn.Value.Date).Days;
-                MessageBox.Show(result.Count + " room(s) available from " +
+                MessageBox.Show(availableCount + " of " + result.Count + " room(s) are available from " +
                     dtpCheckIn.Value.ToString("MMM dd") + " to " + dtpCheckOut.Value.ToString("MMM dd, yyyy") +
-                    " (" + nights + " night(s)) for " + guests + " guest(s).\n\nClick Refresh to show all rooms again.",
+                    " (" + nights + " night(s)) for " + guests + " guest(s).\n\n" +
+                    "The Status column now shows each room's status on these dates.\n" +
+                    "Click Refresh to go back to today's status.",
                     "Check Dates", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)

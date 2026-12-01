@@ -45,19 +45,42 @@
         };
 
         // ---------- Additional Charges ----------
+        // May nakapirming presyo ang lahat, maliban sa Room Damage at Others
         public static readonly string[] ChargeTypes =
         {
-            "Extra Bed", "Guest Assistance", "Room Damage", "Lost Item",
-            "Room Service", "Laundry", "Others"
+            "Extra Bed", "Extra Pillow", "Extra Towel", "Breakfast",
+            "Room Service", "Laundry", "Guest Assistance",
+            "Lost Key Card", "Lost Towel", "Room Damage", "Others"
         };
 
-        // Default na presyo ng charge (0 = ilalagay ng staff ang halaga)
+        // Presyo ng bawat charge (0 = ang staff ang maglalagay ng halaga)
         public static decimal GetDefaultChargePrice(string chargeType)
         {
             if (chargeType == "Extra Bed") return 500;
+            if (chargeType == "Extra Pillow") return 100;
+            if (chargeType == "Extra Towel") return 100;
+            if (chargeType == "Breakfast") return 350;          // bawat tao
+            if (chargeType == "Room Service") return 350;       // bawat order
+            if (chargeType == "Laundry") return 250;            // bawat load
             if (chargeType == "Guest Assistance") return 300;
-            return 0;
+            if (chargeType == "Lost Key Card") return 300;
+            if (chargeType == "Lost Towel") return 300;
+            return 0;   // Room Damage at Others: depende sa sira o sa hiling
         }
+
+        // TRUE kung ang staff ang maglalagay ng halaga at kailangan ng detalye
+        public static bool IsManualCharge(string chargeType)
+        {
+            return chargeType == "Room Damage" || chargeType == "Others";
+        }
+
+        // ---------- Bank Transfer ----------
+        // Mga bangko at e-wallet na puwedeng padalhan ng bayad (simulation lang)
+        public static readonly string[] TransferBanks =
+        {
+            "GCash", "Maya", "BDO", "BPI", "Metrobank",
+            "Landbank", "UnionBank", "Security Bank", "RCBC", "PNB"
+        };
 
         // ---------- Login ----------
         public const int MaxLoginAttempts = 3;          // ilang maling login bago ma-lock

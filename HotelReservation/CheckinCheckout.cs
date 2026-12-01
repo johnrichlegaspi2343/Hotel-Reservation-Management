@@ -363,6 +363,13 @@ namespace HotelReservation
                 MessageBox.Show(message, "Check-In", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 ReloadReservation();
+
+                // Resibo ng security deposit, para may record at hawak ang guest
+                if (currentReservation != null)
+                {
+                    PaymentReceipt depositReceipt = new PaymentReceipt(currentReservation);
+                    depositReceipt.ShowDialog();
+                }
             }
             catch (Exception ex)
             {

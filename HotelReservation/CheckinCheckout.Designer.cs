@@ -128,7 +128,7 @@
             // lblSelected
             // 
             lblSelected.AutoSize = true;
-            lblSelected.Location = new Point(315, 27);
+            lblSelected.Location = new Point(315, 37);
             lblSelected.Name = "lblSelected";
             lblSelected.Size = new Size(65, 28);
             lblSelected.TabIndex = 35;

@@ -131,6 +131,36 @@ namespace BusinessLogic.Controller
             return CreateReservation(guestId, roomIds, checkIn, checkOut, numberOfGuests);
         }
 
+        // Status ng bawat room sa napiling petsa (para sa Check Dates ng Room Availability).
+        // Kasama lang ang room na may Confirmed (Reserved) o CheckedIn (Occupied) na tumatama sa petsa.
+        // Ang Pending ay hindi kasama kasi hindi pa ito humahawak ng room.
+        public Dictionary<int, string> GetRoomStatusForDates(DateTime checkIn, DateTime checkOut)
+        {
+            CancelExpiredReservations();
+            ValidateDates(checkIn, checkOut);
+
+            Dictionary<int, string> statusByRoom = new Dictionary<int, string>();
+
+            foreach (Reservation r in reservationRepo.GetReservations())
+            {
+                if (r.Status != "Confirmed" && r.Status != "CheckedIn") continue;
+
+                // Nagtatama ang petsa kapag nagsimula bago matapos ang isa, at natapos pagkatapos magsimula
+                bool overlaps = r.CheckInDate < checkOut.Date && checkIn.Date < r.CheckOutDate;
+                if (!overlaps) continue;
+
+                foreach (ReservationRoom rr in r.Rooms)
+                {
+                    if (r.Status == "CheckedIn")
+                        statusByRoom[rr.RoomId] = "Occupied";
+                    else if (!statusByRoom.ContainsKey(rr.RoomId))
+                        statusByRoom[rr.RoomId] = "Reserved";
+                }
+            }
+
+            return statusByRoom;
+        }
+
         public List<Reservation> GetReservations()
         {
             CancelExpiredReservations();

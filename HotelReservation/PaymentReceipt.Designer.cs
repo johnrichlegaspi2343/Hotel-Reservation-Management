@@ -64,6 +64,10 @@
             lineTop = new Label();
             label17 = new Label();
             lblTotalPaid = new Label();
+            lblCapDepositUsed = new Label();
+            lblDepositUsed = new Label();
+            lblCapDepositReturn = new Label();
+            lblDepositReturn = new Label();
             label22 = new Label();
             lblDeposit = new Label();
             label25 = new Label();
@@ -152,7 +156,7 @@
             // lblTotalBill
             // 
             lblTotalBill.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTotalBill.Location = new Point(551, 675);
+            lblTotalBill.Location = new Point(551, 670);
             lblTotalBill.Margin = new Padding(4, 0, 4, 0);
             lblTotalBill.Name = "lblTotalBill";
             lblTotalBill.Size = new Size(187, 25);
@@ -163,7 +167,7 @@
             // lblAmountPaid
             // 
             lblAmountPaid.Font = new Font("Segoe UI", 10.8F);
-            lblAmountPaid.Location = new Point(551, 705);
+            lblAmountPaid.Location = new Point(551, 695);
             lblAmountPaid.Margin = new Padding(4, 0, 4, 0);
             lblAmountPaid.Name = "lblAmountPaid";
             lblAmountPaid.Size = new Size(187, 25);
@@ -175,7 +179,7 @@
             // 
             lblPaymentMethod.AutoSize = true;
             lblPaymentMethod.Font = new Font("Segoe UI", 10.8F);
-            lblPaymentMethod.Location = new Point(209, 675);
+            lblPaymentMethod.Location = new Point(209, 670);
             lblPaymentMethod.Margin = new Padding(4, 0, 4, 0);
             lblPaymentMethod.Name = "lblPaymentMethod";
             lblPaymentMethod.Size = new Size(19, 25);
@@ -186,7 +190,7 @@
             // 
             lblRemainingBalance.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblRemainingBalance.ForeColor = Color.OliveDrab;
-            lblRemainingBalance.Location = new Point(551, 765);
+            lblRemainingBalance.Location = new Point(551, 745);
             lblRemainingBalance.Margin = new Padding(4, 0, 4, 0);
             lblRemainingBalance.Name = "lblRemainingBalance";
             lblRemainingBalance.Size = new Size(187, 25);
@@ -264,7 +268,7 @@
             // 
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            label10.Location = new Point(440, 675);
+            label10.Location = new Point(440, 670);
             label10.Margin = new Padding(4, 0, 4, 0);
             label10.Name = "label10";
             label10.Size = new Size(87, 25);
@@ -275,7 +279,7 @@
             // 
             label11.AutoSize = true;
             label11.Font = new Font("Segoe UI", 10.8F);
-            label11.Location = new Point(440, 705);
+            label11.Location = new Point(440, 695);
             label11.Margin = new Padding(4, 0, 4, 0);
             label11.Name = "label11";
             label11.Size = new Size(115, 25);
@@ -286,7 +290,7 @@
             // 
             label12.AutoSize = true;
             label12.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
-            label12.Location = new Point(33, 675);
+            label12.Location = new Point(33, 670);
             label12.Margin = new Padding(4, 0, 4, 0);
             label12.Name = "label12";
             label12.Size = new Size(164, 25);
@@ -297,7 +301,7 @@
             // 
             label13.AutoSize = true;
             label13.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label13.Location = new Point(440, 765);
+            label13.Location = new Point(440, 745);
             label13.Margin = new Padding(4, 0, 4, 0);
             label13.Name = "label13";
             label13.Size = new Size(79, 25);
@@ -469,7 +473,7 @@
             // 
             label17.AutoSize = true;
             label17.Font = new Font("Segoe UI", 10.8F);
-            label17.Location = new Point(440, 735);
+            label17.Location = new Point(440, 720);
             label17.Margin = new Padding(4, 0, 4, 0);
             label17.Name = "label17";
             label17.Size = new Size(87, 25);
@@ -479,7 +483,7 @@
             // lblTotalPaid
             // 
             lblTotalPaid.Font = new Font("Segoe UI", 10.8F);
-            lblTotalPaid.Location = new Point(551, 735);
+            lblTotalPaid.Location = new Point(551, 720);
             lblTotalPaid.Margin = new Padding(4, 0, 4, 0);
             lblTotalPaid.Name = "lblTotalPaid";
             lblTotalPaid.Size = new Size(187, 25);
@@ -491,18 +495,18 @@
             // 
             label22.AutoSize = true;
             label22.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
-            label22.Location = new Point(33, 705);
+            label22.Location = new Point(33, 720);
             label22.Margin = new Padding(4, 0, 4, 0);
             label22.Name = "label22";
             label22.Size = new Size(156, 25);
             label22.TabIndex = 46;
-            label22.Text = "Security Deposit:";
+            label22.Text = "Deposit Collected:";
             // 
             // lblDeposit
             // 
             lblDeposit.AutoSize = true;
             lblDeposit.Font = new Font("Segoe UI", 10.8F);
-            lblDeposit.Location = new Point(209, 705);
+            lblDeposit.Location = new Point(209, 720);
             lblDeposit.Margin = new Padding(4, 0, 4, 0);
             lblDeposit.Name = "lblDeposit";
             lblDeposit.Size = new Size(19, 25);
@@ -513,7 +517,7 @@
             // 
             label25.AutoSize = true;
             label25.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
-            label25.Location = new Point(33, 735);
+            label25.Location = new Point(33, 695);
             label25.Margin = new Padding(4, 0, 4, 0);
             label25.Name = "label25";
             label25.Size = new Size(150, 25);
@@ -524,12 +528,52 @@
             // 
             lblPaymentStatus.AutoSize = true;
             lblPaymentStatus.Font = new Font("Segoe UI", 10.8F);
-            lblPaymentStatus.Location = new Point(209, 735);
+            lblPaymentStatus.Location = new Point(209, 695);
             lblPaymentStatus.Margin = new Padding(4, 0, 4, 0);
             lblPaymentStatus.Name = "lblPaymentStatus";
             lblPaymentStatus.Size = new Size(19, 25);
             lblPaymentStatus.TabIndex = 47;
             lblPaymentStatus.Text = "-";
+            // 
+            // lblCapDepositUsed
+            // 
+            lblCapDepositUsed.AutoSize = true;
+            lblCapDepositUsed.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
+            lblCapDepositUsed.Location = new Point(33, 745);
+            lblCapDepositUsed.Margin = new Padding(4, 0, 4, 0);
+            lblCapDepositUsed.Name = "lblCapDepositUsed";
+            lblCapDepositUsed.TabIndex = 60;
+            lblCapDepositUsed.Text = "Deposit Used:";
+            // 
+            // lblDepositUsed
+            // 
+            lblDepositUsed.AutoSize = true;
+            lblDepositUsed.Font = new Font("Segoe UI", 10.8F);
+            lblDepositUsed.Location = new Point(209, 745);
+            lblDepositUsed.Margin = new Padding(4, 0, 4, 0);
+            lblDepositUsed.Name = "lblDepositUsed";
+            lblDepositUsed.TabIndex = 61;
+            lblDepositUsed.Text = "-";
+            // 
+            // lblCapDepositReturn
+            // 
+            lblCapDepositReturn.AutoSize = true;
+            lblCapDepositReturn.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
+            lblCapDepositReturn.Location = new Point(33, 770);
+            lblCapDepositReturn.Margin = new Padding(4, 0, 4, 0);
+            lblCapDepositReturn.Name = "lblCapDepositReturn";
+            lblCapDepositReturn.TabIndex = 62;
+            lblCapDepositReturn.Text = "Deposit to Return:";
+            // 
+            // lblDepositReturn
+            // 
+            lblDepositReturn.AutoSize = true;
+            lblDepositReturn.Font = new Font("Segoe UI", 10.8F);
+            lblDepositReturn.Location = new Point(209, 770);
+            lblDepositReturn.Margin = new Padding(4, 0, 4, 0);
+            lblDepositReturn.Name = "lblDepositReturn";
+            lblDepositReturn.TabIndex = 63;
+            lblDepositReturn.Text = "-";
             // 
             // dgvItems
             // 
@@ -576,6 +620,10 @@
             Controls.Add(lblPaymentStatus);
             Controls.Add(label22);
             Controls.Add(lblDeposit);
+            Controls.Add(lblCapDepositUsed);
+            Controls.Add(lblDepositUsed);
+            Controls.Add(lblCapDepositReturn);
+            Controls.Add(lblDepositReturn);
             Controls.Add(label17);
             Controls.Add(lblTotalPaid);
             Controls.Add(lineTop);
@@ -662,6 +710,10 @@
         private Label lblTotalPaid;
         private Label label22;
         private Label lblDeposit;
+        private Label lblCapDepositUsed;
+        private Label lblDepositUsed;
+        private Label lblCapDepositReturn;
+        private Label lblDepositReturn;
         private Label label25;
         private Label lblPaymentStatus;
         private DataGridView dgvItems;

@@ -11,9 +11,11 @@ namespace BusinessLogic.Controller
 
         // ===================== PAYMENT =====================
 
-        // paymentMethod = "Cash", "Card" o "GCash"
+        // paymentMethod = "Cash" o "Bank Transfer"
+        // Bank Transfer: bank = GCash, BDO, atbp. at reference = Reference No. sa resibo ng guest
         // Pending: ang unang bayad ay dapat hindi bababa sa 50% downpayment -> magiging Confirmed
-        public Payment ProcessPayment(int reservationId, decimal amount, string paymentMethod)
+        public Payment ProcessPayment(int reservationId, decimal amount, string paymentMethod,
+            string bank = "", string reference = "")
         {
             Reservation? reservation = reservationRepo.GetReservationById(reservationId);
             if (reservation == null)
@@ -22,8 +24,29 @@ namespace BusinessLogic.Controller
             if (reservation.Status != "Pending" && reservation.Status != "Confirmed" && reservation.Status != "CheckedIn")
                 throw new Exception("Payment is not allowed for a " + reservation.Status + " reservation.");
 
-            if (paymentMethod != "Cash" && paymentMethod != "Card" && paymentMethod != "GCash")
-                throw new Exception("Please select a payment method (Cash, Card or GCash).");
+            if (paymentMethod != "Cash" && paymentMethod != "Bank Transfer")
+                throw new Exception("Please select a payment method (Cash or Bank Transfer).");
+
+            // Bank Transfer (simulation): kailangan ang bangko at ang Reference No.
+            bank = bank.Trim();
+            reference = reference.Trim().ToUpper();
+            if (paymentMethod == "Bank Transfer")
+            {
+                if (Array.IndexOf(HotelPolicy.TransferBanks, bank) < 0)
+                    throw new Exception("Please select the bank or e-wallet used by the guest.");
+
+                if (!IsLettersOrDigits(reference))
+                    throw new Exception("The Reference No. can only have letters and numbers.");
+
+                if (bank == "GCash" && (reference.Length != 13 || !IsAllDigits(reference)))
+                    throw new Exception("A GCash Reference No. has exactly 13 digits.");
+
+                if (bank != "GCash" && (reference.Length < 6 || reference.Length > 20))
+                    throw new Exception("The Reference No. must be 6 to 20 letters or numbers.");
+
+                if (paymentRepo.ReferenceExists(bank + " - Ref " + reference))
+                    throw new Exception("This Reference No. was already used for another payment.");
+            }
 
             if (amount <= 0)
                 throw new Exception("Payment amount must be greater than zero.");
@@ -60,7 +83,11 @@ namespace BusinessLogic.Controller
             Payment payment = new Payment();
             payment.ReservationId = reservationId;
             payment.Amount = amount;
-            payment.PaymentMethod = paymentMethod;
+            // Kasama sa method ang bangko at reference, para lumabas sa resibo at sa records
+            if (paymentMethod == "Bank Transfer")
+                payment.PaymentMethod = bank + " - Ref " + reference;   // hal. GCash - Ref 1234567890123
+            else
+                payment.PaymentMethod = "Cash";
             payment.PaymentDate = DateTime.Now;
             payment.ProcessedBy = Session.CurrentUser != null ? Session.CurrentUser.Username : "";
             paymentRepo.AddPayment(payment);
@@ -142,8 +169,9 @@ namespace BusinessLogic.Controller
             chargeRepo.AddCharge(charge);
         }
 
-        // Kapag nagkamali ng lagay ng charge
-        public void RemoveCharge(int chargeId)
+        // Kapag nagkamali ng lagay ng charge.
+        // Kung nabayaran na ang charge, ibabalik ang sobra sa guest (refund) at ibinabalik ang halaga.
+        public decimal RemoveCharge(int chargeId)
         {
             Charge? charge = chargeRepo.GetChargeById(chargeId);
             if (charge == null)
@@ -153,11 +181,44 @@ namespace BusinessLogic.Controller
             if (reservation == null || (reservation.Status != "Confirmed" && reservation.Status != "CheckedIn"))
                 throw new Exception("Charges can only be removed from Confirmed or Checked-In reservations.");
 
-            // Hindi puwedeng mag-negative ang balance (may bayad na para dito)
-            if (reservation.Balance - charge.Amount < 0)
-                throw new Exception("Cannot remove: this charge has already been paid.");
+            // Sobrang bayad kapag tinanggal ang charge (0 kung hindi pa ito nababayaran)
+            decimal refund = charge.Amount - reservation.Balance;
+            if (refund < 0) refund = 0;
 
             chargeRepo.DeleteCharge(chargeId);
+
+            if (refund > 0)
+            {
+                string staff = Session.CurrentUser != null ? Session.CurrentUser.Username : "";
+
+                // Kung deposit ang ipinambayad, ibalik muna sa deposit
+                decimal backToDeposit = Math.Min(reservation.DepositUsed, refund);
+                if (backToDeposit > 0)
+                {
+                    Payment depositBack = new Payment();
+                    depositBack.ReservationId = reservation.Id;
+                    depositBack.Amount = -backToDeposit;
+                    depositBack.PaymentMethod = "Deposit";
+                    depositBack.PaymentDate = DateTime.Now;
+                    depositBack.ProcessedBy = staff;
+                    paymentRepo.AddPayment(depositBack);
+                }
+
+                // Ang natitira ay ibabalik sa guest
+                decimal backToGuest = refund - backToDeposit;
+                if (backToGuest > 0)
+                {
+                    Payment refundPayment = new Payment();
+                    refundPayment.ReservationId = reservation.Id;
+                    refundPayment.Amount = -backToGuest;
+                    refundPayment.PaymentMethod = "Refund (charge removed)";
+                    refundPayment.PaymentDate = DateTime.Now;
+                    refundPayment.ProcessedBy = staff;
+                    paymentRepo.AddPayment(refundPayment);
+                }
+            }
+
+            return refund;
         }
 
         // ===================== RECORDS AT RECEIPT =====================
@@ -214,12 +275,73 @@ namespace BusinessLogic.Controller
             receipt += "Remaining Balance: P" + r.Balance.ToString("N2") + "\n";
 
             if (r.SecurityDeposit > 0)
-                receipt += "Security Deposit: P" + r.SecurityDeposit.ToString("N2") +
-                    " (Refund: P" + r.DepositRefund.ToString("N2") + ")\n";
+            {
+                receipt += "--------------------------------\n";
+                receipt += "Deposit Collected: P" + r.SecurityDeposit.ToString("N2") + "\n";
+                receipt += "Deposit Used: P" + r.DepositUsed.ToString("N2") + "\n";
+                receipt += "Deposit to Return: P" + r.DepositRefund.ToString("N2") + "\n";
+            }
 
             receipt += "--------------------------------\n";
             receipt += "Thank you for your stay!";
             return receipt;
+        }
+
+        // Resibo ng security deposit na kinuha sa check-in
+        public string GetDepositReceipt(int reservationId)
+        {
+            Reservation? r = reservationRepo.GetReservationById(reservationId);
+            if (r == null)
+                throw new Exception("Reservation not found.");
+
+            if (r.SecurityDeposit <= 0)
+                throw new Exception("No security deposit was collected for this reservation.");
+
+            DateTime received = r.ActualCheckIn ?? DateTime.Now;
+
+            string receipt = "";
+            receipt += "HOTEL RESERVATION\n";
+            receipt += "SECURITY DEPOSIT RECEIPT\n";
+            receipt += "--------------------------------\n";
+            receipt += "Deposit ID: DEP-" + r.Id.ToString("0000") + "\n";
+            receipt += "Date: " + received.ToString("MM/dd/yyyy hh:mm tt") + "\n";
+            receipt += "Cashier: " + (Session.CurrentUser != null ? Session.CurrentUser.Username : "") + "\n";
+            receipt += "--------------------------------\n";
+            receipt += "Guest: " + r.Guest?.FullName + " (" + r.Guest?.GuestCode + ")\n";
+            receipt += "Reservation ID: " + r.ReservationCode + "\n";
+            receipt += "Check-out: " + r.ExpectedCheckOut.ToString("MM/dd/yyyy hh:mm tt") + "\n";
+            receipt += "--------------------------------\n";
+
+            foreach (ReservationRoom rr in r.Rooms)
+            {
+                receipt += "Security Deposit - Room " + rr.Room?.RoomNumber + ": P" +
+                    HotelPolicy.SecurityDepositPerRoom.ToString("N2") + "\n";
+            }
+
+            receipt += "--------------------------------\n";
+            receipt += "Total Deposit Received: P" + r.SecurityDeposit.ToString("N2") + "\n";
+            receipt += "Returned at check-out, less any unpaid charges.\n";
+            return receipt;
+        }
+
+        // TRUE kung puro numero
+        private bool IsAllDigits(string text)
+        {
+            foreach (char c in text)
+            {
+                if (!char.IsDigit(c)) return false;
+            }
+            return true;
+        }
+
+        // TRUE kung letra at numero lang
+        private bool IsLettersOrDigits(string text)
+        {
+            foreach (char c in text)
+            {
+                if (!char.IsLetterOrDigit(c)) return false;
+            }
+            return true;
         }
     }
 }
