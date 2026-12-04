@@ -24,11 +24,25 @@ namespace HotelReservation
         private Button btnCloseFind = new Button();
         private List<Model.Reservation> findList = new List<Model.Reservation>();
 
+        // Popup ng Bank Transfer (ginawa sa code, hindi hiwalay na form)
+        private Panel pnlTransfer = new Panel();
+        private Label lblTransferTitle = new Label();
+        private Label lblTransferAmount = new Label();
+        private Label lblBank = new Label();
+        private ComboBox cmbBank = new ComboBox();
+        private Label lblTransferRef = new Label();
+        private TextBox txtTransferRef = new TextBox();
+        private Label lblTransferHint = new Label();
+        private Button btnConfirmTransfer = new Button();
+        private Button btnCancelTransfer = new Button();
+        private decimal transferAmount = 0;   // halagang babayaran gamit ang bank transfer
+
         public BillingPayment()
         {
             InitializeComponent();
             SetupForm();
             SetupFindPanel();
+            SetupTransferPanel();
 
             btnFindGuest.Click += btnFindGuest_Click;
             btnProcessPayment.Click += btnProcessPayment_Click;
@@ -37,10 +51,12 @@ namespace HotelReservation
             btnRemoveCharge.Click += btnRemoveCharge_Click;
             btnClear.Click += btnClear_Click;
             cmbChargeType.SelectedIndexChanged += cmbChargeType_SelectedIndexChanged;
+            cbPaymentMethod.SelectedIndexChanged += cbPaymentMethod_SelectedIndexChanged;
 
             // Pera lang ang puwedeng i-type
             txtPaymentAmount.KeyPress += Money_KeyPress;
             txtChargeAmount.KeyPress += Money_KeyPress;
+            txtReference.KeyPress += Money_KeyPress;   // Cash Received
 
             // Sidebar (ang btnGuests ay naka-connect na sa designer: button1_Click)
             btnAvailability.Click += btnAvailability_Click;
@@ -49,6 +65,9 @@ namespace HotelReservation
             btnCheckInCheckOut.Click += btnCheckInCheckOut_Click;
             btnLogout.Click += btnLogout_Click;
             this.FormClosed += BillingPayment_FormClosed;
+
+            // Nakatago muna ang Cash Received hangga't walang napiling method
+            cbPaymentMethod_SelectedIndexChanged(null, EventArgs.Empty);
         }
 
         // Galing sa Reservation, Manage Reservations o Check-In/Out: naka-load na agad ang bill
@@ -76,8 +95,7 @@ namespace HotelReservation
             cbPaymentMethod.DropDownStyle = ComboBoxStyle.DropDownList;
             cbPaymentMethod.Items.Clear();
             cbPaymentMethod.Items.Add("Cash");
-            cbPaymentMethod.Items.Add("Card");
-            cbPaymentMethod.Items.Add("GCash");
+            cbPaymentMethod.Items.Add("Bank Transfer");
 
             // Mga uri ng additional charge galing sa HotelPolicy
             cmbChargeType.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -322,6 +340,7 @@ namespace HotelReservation
             }
 
             cbPaymentMethod.SelectedIndex = -1;
+            txtReference.Clear();
             UpdateButtons();
         }
 
@@ -341,6 +360,7 @@ namespace HotelReservation
             txtRemainingBalance.Clear();
             txtPaymentAmount.Clear();
             cbPaymentMethod.SelectedIndex = -1;
+            txtReference.Clear();
             lstCharges.Items.Clear();
             cmbChargeType.SelectedIndex = -1;
             txtChargeAmount.Clear();
@@ -384,13 +404,22 @@ namespace HotelReservation
         // ===================== ADDITIONAL CHARGES =====================
 
         // Kapag pumili ng uri, ilalagay ang default na presyo (hal. Extra Bed = P500)
+        // Nakapirmi ang presyo; sa Room Damage at Others lang puwedeng mag-type ng halaga
         private void cmbChargeType_SelectedIndexChanged(object? sender, EventArgs e)
         {
+            bool manual = HotelPolicy.IsManualCharge(cmbChargeType.Text);
             decimal price = HotelPolicy.GetDefaultChargePrice(cmbChargeType.Text);
+
+            txtChargeAmount.ReadOnly = !manual;
             if (price > 0)
                 txtChargeAmount.Text = price.ToString("0.00");
             else
                 txtChargeAmount.Clear();
+
+            if (manual)
+                txtChargeNote.PlaceholderText = "Required: what was damaged / requested";
+            else
+                txtChargeNote.PlaceholderText = "Details (optional), e.g. 2 pillows";
         }
 
         private void btnAddCharge_Click(object sender, EventArgs e)
@@ -403,9 +432,9 @@ namespace HotelReservation
                 if (cmbChargeType.SelectedIndex < 0)
                     throw new Exception("Please select the type of charge.");
 
-                // "Others" ay dapat may detalye
-                if (cmbChargeType.Text == "Others" && txtChargeNote.Text.Trim() == "")
-                    throw new Exception("Please enter the details for \"Others\".");
+                // Room Damage at Others: dapat may detalye
+                if (HotelPolicy.IsManualCharge(cmbChargeType.Text) && txtChargeNote.Text.Trim() == "")
+                    throw new Exception("Please enter the details for \"" + cmbChargeType.Text + "\".");
 
                 decimal amount;
                 if (!decimal.TryParse(txtChargeAmount.Text.Trim(), out amount))
@@ -414,6 +443,12 @@ namespace HotelReservation
                 string description = cmbChargeType.Text;
                 if (txtChargeNote.Text.Trim() != "")
                     description += " - " + txtChargeNote.Text.Trim();
+
+                // Tanong muna, para walang aksidenteng charge
+                DialogResult answer = MessageBox.Show("Add this charge to " + currentReservation.ReservationCode + "?\n\n" +
+                    description + "   P" + amount.ToString("N2"),
+                    "Add Charge", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (answer != DialogResult.Yes) return;
 
                 billingController.AddCharge(currentReservation.Id, description, amount);
 
@@ -449,7 +484,14 @@ namespace HotelReservation
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (answer != DialogResult.Yes) return;
 
-                billingController.RemoveCharge(charge.Id);
+                decimal refund = billingController.RemoveCharge(charge.Id);
+
+                string message = "\"" + charge.Description + "\" was removed from the bill.";
+                if (refund > 0)
+                    message += "\n\nThis charge was already paid. Return P" + refund.ToString("N2") +
+                        " to the guest (or it goes back to the security deposit).";
+                MessageBox.Show(message, "Remove Charge", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                 ReloadReservation();
             }
             catch (Exception ex)
@@ -471,29 +513,221 @@ namespace HotelReservation
                 if (!decimal.TryParse(txtPaymentAmount.Text.Trim(), out amount))
                     throw new Exception("Please enter a valid payment amount.");
 
+                if (amount <= 0)
+                    throw new Exception("Payment amount must be greater than zero.");
+
                 string method = cbPaymentMethod.Text;
-                bool wasPending = currentReservation.Status == "Pending";
+                if (method == "")
+                    throw new Exception("Please select a payment method (Cash or Bank Transfer).");
 
-                Payment payment = billingController.ProcessPayment(currentReservation.Id, amount, method);
+                // Bank Transfer: bubuksan ang popup para sa bangko at Reference No.
+                if (method == "Bank Transfer")
+                {
+                    ShowTransferPanel(amount);
+                    return;
+                }
 
-                // Kunin ulit sa database para updated ang balance at status
-                ReloadReservation();
-                if (currentReservation == null) return;
+                // Cash: dapat sapat ang ibinigay ng guest, at kukuwentahin ang sukli
+                decimal received;
+                if (!decimal.TryParse(txtReference.Text.Trim(), out received))
+                    throw new Exception("Please enter the cash received from the guest.");
+                if (received < amount)
+                    throw new Exception("Cash received (P" + received.ToString("N2") + ") is less than the amount to pay (P" +
+                        amount.ToString("N2") + ").");
 
-                string message = "Payment successful!\nTransaction ID: " + payment.TransactionId;
-                if (wasPending)
-                    message += "\n\nThe reservation is now CONFIRMED. The room/s are held for the guest.";
-
-                MessageBox.Show(message, "Payment", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                // Ipakita ang resibo
-                PaymentReceipt receipt = new PaymentReceipt(payment, currentReservation);
-                receipt.ShowDialog();
+                decimal change = received - amount;
+                DoPayment(amount, "Cash", "", "", "\nCash received: P" + received.ToString("N2") +
+                    "\nChange: P" + change.ToString("N2"));
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Payment", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+        }
+
+        // Ise-save ang bayad, ipapakita ang message at ang resibo (para sa Cash at Bank Transfer)
+        private void DoPayment(decimal amount, string method, string bank, string reference, string extraMessage)
+        {
+            if (currentReservation == null) return;
+
+            bool wasPending = currentReservation.Status == "Pending";
+
+            Payment payment = billingController.ProcessPayment(currentReservation.Id, amount, method, bank, reference);
+            pnlTransfer.Visible = false;   // tapos na, isara ang popup kung bukas
+
+            // Kunin ulit sa database para updated ang balance at status
+            ReloadReservation();
+            if (currentReservation == null) return;
+
+            string message = "Payment successful!\nTransaction ID: " + payment.TransactionId +
+                "\nMethod: " + payment.PaymentMethod + extraMessage;
+            if (wasPending)
+                message += "\n\nThe reservation is now CONFIRMED. The room/s are held for the guest.";
+
+            MessageBox.Show(message, "Payment", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            // Ipakita ang resibo
+            PaymentReceipt receipt = new PaymentReceipt(payment, currentReservation);
+            receipt.ShowDialog();
+        }
+
+        // Cash Received lang ang kailangan sa Cash; sa Bank Transfer, nasa popup ang detalye
+        private void cbPaymentMethod_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            bool isCash = cbPaymentMethod.Text == "Cash";
+            lblReference.Visible = isCash;
+            txtReference.Visible = isCash;
+            txtReference.Clear();
+        }
+
+        // ===================== BANK TRANSFER POPUP =====================
+
+        // Ginagawa ang popup: bangko, Reference No., paalala, Confirm at Cancel
+        private void SetupTransferPanel()
+        {
+            pnlTransfer.Size = new Size(520, 370);
+            pnlTransfer.BackColor = Color.White;
+            pnlTransfer.BorderStyle = BorderStyle.FixedSingle;
+            pnlTransfer.Visible = false;
+
+            lblTransferTitle.Text = "Bank Transfer";
+            lblTransferTitle.Font = new Font("Segoe UI", 14, FontStyle.Bold);
+            lblTransferTitle.ForeColor = Color.OliveDrab;
+            lblTransferTitle.Location = new Point(15, 12);
+            lblTransferTitle.AutoSize = true;
+
+            lblTransferAmount.Font = new Font("Segoe UI", 12, FontStyle.Bold);
+            lblTransferAmount.ForeColor = Color.Black;
+            lblTransferAmount.Location = new Point(15, 55);
+            lblTransferAmount.AutoSize = true;
+
+            lblBank.Text = "Bank / E-wallet:";
+            lblBank.Font = new Font("Segoe UI", 12);
+            lblBank.ForeColor = Color.Black;
+            lblBank.Location = new Point(15, 100);
+            lblBank.AutoSize = true;
+
+            cmbBank.Font = new Font("Segoe UI", 12);
+            cmbBank.Location = new Point(190, 96);
+            cmbBank.Size = new Size(300, 34);
+            cmbBank.DropDownStyle = ComboBoxStyle.DropDownList;
+            foreach (string bank in HotelPolicy.TransferBanks)
+            {
+                cmbBank.Items.Add(bank);
+            }
+            cmbBank.SelectedIndexChanged += cmbBank_SelectedIndexChanged;
+
+            lblTransferRef.Text = "Reference No.:";
+            lblTransferRef.Font = new Font("Segoe UI", 12);
+            lblTransferRef.ForeColor = Color.Black;
+            lblTransferRef.Location = new Point(15, 150);
+            lblTransferRef.AutoSize = true;
+
+            txtTransferRef.Font = new Font("Segoe UI", 12);
+            txtTransferRef.Location = new Point(190, 146);
+            txtTransferRef.Size = new Size(300, 34);
+            txtTransferRef.MaxLength = 20;
+            txtTransferRef.CharacterCasing = CharacterCasing.Upper;
+            txtTransferRef.KeyPress += TransferRef_KeyPress;
+
+            lblTransferHint.Font = new Font("Segoe UI", 10);
+            lblTransferHint.ForeColor = Color.DimGray;
+            lblTransferHint.Location = new Point(15, 195);
+            lblTransferHint.Size = new Size(490, 100);
+            lblTransferHint.Text = "Check the guest's transfer receipt (screenshot or bank slip) before confirming:\n" +
+                "  - the amount sent is the same as above\n" +
+                "  - the bank or e-wallet used\n" +
+                "  - the Reference No. (GCash: 13 digits; others: 6 to 20 letters or numbers)";
+
+            btnConfirmTransfer.Text = "Confirm Payment";
+            btnConfirmTransfer.Font = new Font("Segoe UI", 12, FontStyle.Bold);
+            btnConfirmTransfer.BackColor = Color.LightGreen;
+            btnConfirmTransfer.Location = new Point(15, 305);
+            btnConfirmTransfer.Size = new Size(235, 45);
+            btnConfirmTransfer.Click += btnConfirmTransfer_Click;
+
+            btnCancelTransfer.Text = "Cancel";
+            btnCancelTransfer.Font = new Font("Segoe UI", 12, FontStyle.Bold);
+            btnCancelTransfer.BackColor = Color.LightGray;
+            btnCancelTransfer.Location = new Point(265, 305);
+            btnCancelTransfer.Size = new Size(235, 45);
+            btnCancelTransfer.Click += btnCancelTransfer_Click;
+
+            pnlTransfer.Controls.Add(lblTransferTitle);
+            pnlTransfer.Controls.Add(lblTransferAmount);
+            pnlTransfer.Controls.Add(lblBank);
+            pnlTransfer.Controls.Add(cmbBank);
+            pnlTransfer.Controls.Add(lblTransferRef);
+            pnlTransfer.Controls.Add(txtTransferRef);
+            pnlTransfer.Controls.Add(lblTransferHint);
+            pnlTransfer.Controls.Add(btnConfirmTransfer);
+            pnlTransfer.Controls.Add(btnCancelTransfer);
+            this.Controls.Add(pnlTransfer);
+        }
+
+        // Ipapakita ang popup sa gitna ng form
+        private void ShowTransferPanel(decimal amount)
+        {
+            transferAmount = amount;
+            lblTransferAmount.Text = "Amount to pay: P" + amount.ToString("N2");
+            cmbBank.SelectedIndex = -1;
+            txtTransferRef.Clear();
+            txtTransferRef.PlaceholderText = "select the bank first";
+
+            pnlTransfer.Location = new Point((this.ClientSize.Width - pnlTransfer.Width) / 2,
+                                             (this.ClientSize.Height - pnlTransfer.Height) / 2);
+            pnlTransfer.Visible = true;
+            pnlTransfer.BringToFront();
+            cmbBank.Focus();
+        }
+
+        // GCash = 13 digits; ibang bangko = hanggang 20 letra o numero
+        private void cmbBank_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            txtTransferRef.Clear();
+            if (cmbBank.Text == "GCash")
+            {
+                txtTransferRef.MaxLength = 13;
+                txtTransferRef.PlaceholderText = "13 digits";
+            }
+            else
+            {
+                txtTransferRef.MaxLength = 20;
+                txtTransferRef.PlaceholderText = "6 to 20 letters or numbers";
+            }
+            txtTransferRef.Focus();
+        }
+
+        // Reference No.: letra at numero lang
+        private void TransferRef_KeyPress(object? sender, KeyPressEventArgs e)
+        {
+            if (!char.IsLetterOrDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void btnConfirmTransfer_Click(object? sender, EventArgs e)
+        {
+            try
+            {
+                if (cmbBank.SelectedIndex < 0)
+                    throw new Exception("Please select the bank or e-wallet used by the guest.");
+
+                if (txtTransferRef.Text.Trim() == "")
+                    throw new Exception("Please enter the Reference No. from the guest's transfer receipt.");
+
+                DoPayment(transferAmount, "Bank Transfer", cmbBank.Text, txtTransferRef.Text, "");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Bank Transfer", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnCancelTransfer_Click(object? sender, EventArgs e)
+        {
+            pnlTransfer.Visible = false;
         }
 
         // Gagamitin ang security deposit pambayad sa balance (bago mag-check-out)

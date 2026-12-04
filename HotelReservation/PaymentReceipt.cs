@@ -40,6 +40,58 @@ namespace HotelReservation
             }
         }
 
+        // Ginagamit ng Check-In: resibo ng security deposit (P1,000 bawat room)
+        public PaymentReceipt(Model.Reservation r) : this()
+        {
+            btnPrint.Click += btnPrint_Click;
+            btnClose.Click += btnClose_Click;
+
+            this.Text = "Security Deposit Receipt";
+            label2.Text = "SECURITY DEPOSIT RECEIPT";
+
+            // Galing sa reservation ang Deposit ID (hal. DEP-0004)
+            lblTransactionId.Text = "DEP-" + r.Id.ToString("0000");
+            DateTime received = r.ActualCheckIn ?? DateTime.Now;
+            lblDate.Text = received.ToString("MM/dd/yyyy hh:mm tt");
+            lblCashier.Text = BusinessLogic.Session.CurrentUser != null ? BusinessLogic.Session.CurrentUser.Username : "";
+            ShowReservationDetails(r);
+
+            // Table: isang row bawat room
+            ShowItems(r);
+            dgvItems.Rows.Clear();
+            foreach (ReservationRoom rr in r.Rooms)
+            {
+                dgvItems.Rows.Add("Security Deposit - Room " + rr.Room?.RoomNumber, 1,
+                    HotelPolicy.SecurityDepositPerRoom.ToString("N2"), HotelPolicy.SecurityDepositPerRoom.ToString("N2"));
+            }
+            dgvItems.ClearSelection();
+
+            lblPaymentMethod.Text = "Cash";
+            lblPaymentStatus.Text = "Refundable";
+            ShowDeposit(r);
+
+            // Sa kanan: deposit lang ang ipapakita, hindi ang bill
+            label10.Text = "Deposit Total";
+            lblTotalBill.Text = "P" + r.SecurityDeposit.ToString("N2");
+            label11.Text = "Received";
+            lblAmountPaid.Text = "P" + r.SecurityDeposit.ToString("N2");
+            label17.Visible = false;
+            lblTotalPaid.Visible = false;
+            label13.Visible = false;
+            lblRemainingBalance.Visible = false;
+
+            label14.Text = "This deposit will be returned at check-out, less any unpaid charges.";
+
+            try
+            {
+                receiptText = billingController.GetDepositReceipt(r.Id);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Receipt", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
         // ================= DETAILS =================
 
         private void ShowDetails(Payment payment, Model.Reservation r)
@@ -47,6 +99,12 @@ namespace HotelReservation
             lblTransactionId.Text = payment.TransactionId;
             lblDate.Text = payment.PaymentDate.ToString("MM/dd/yyyy hh:mm tt");
             lblCashier.Text = payment.ProcessedBy;
+            ShowReservationDetails(r);
+        }
+
+        // Guest, Valid ID, dates, nights at guests (pareho sa bayad at sa deposit)
+        private void ShowReservationDetails(Model.Reservation r)
+        {
             lblReservationId.Text = r.ReservationCode;
 
             if (r.Guest != null)
@@ -114,8 +172,8 @@ namespace HotelReservation
         private void ShowTotals(Payment payment, Model.Reservation r)
         {
             lblPaymentMethod.Text = payment.PaymentMethod;
-            lblDeposit.Text = "P" + r.SecurityDeposit.ToString("N2");
             lblPaymentStatus.Text = r.PaymentStatus;
+            ShowDeposit(r);
 
             lblTotalBill.Text = "P" + r.TotalBill.ToString("N2");
             lblAmountPaid.Text = "P" + payment.Amount.ToString("N2");
@@ -127,6 +185,22 @@ namespace HotelReservation
                 lblRemainingBalance.ForeColor = Color.Firebrick;
             else
                 lblRemainingBalance.ForeColor = Color.ForestGreen;
+        }
+
+        // Security deposit: kinuha, nagamit pambayad, at ibabalik sa guest
+        private void ShowDeposit(Model.Reservation r)
+        {
+            if (r.SecurityDeposit <= 0)
+            {
+                lblDeposit.Text = "None yet";
+                lblDepositUsed.Text = "-";
+                lblDepositReturn.Text = "-";
+                return;
+            }
+
+            lblDeposit.Text = "P" + r.SecurityDeposit.ToString("N2");
+            lblDepositUsed.Text = "P" + r.DepositUsed.ToString("N2");
+            lblDepositReturn.Text = "P" + r.DepositRefund.ToString("N2");
         }
 
         // ================= BUTTONS =================

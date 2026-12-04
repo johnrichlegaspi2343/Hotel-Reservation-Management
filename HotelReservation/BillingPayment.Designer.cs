@@ -76,12 +76,16 @@
             btnReservation = new Button();
             btnGuests = new Button();
             btnLogout = new Button();
+            lblReference = new Label();
+            txtReference = new TextBox();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
             // panel1
             // 
             panel1.BackColor = Color.White;
+            panel1.Controls.Add(txtReference);
+            panel1.Controls.Add(lblReference);
             panel1.Controls.Add(lblSelected);
             panel1.Controls.Add(btnProcessPayment);
             panel1.Controls.Add(cbPaymentMethod);
@@ -264,7 +268,7 @@
             // txtServiceCharges
             // 
             txtServiceCharges.Font = new Font("Segoe UI", 16.2F);
-            txtServiceCharges.Location = new Point(280, 478);
+            txtServiceCharges.Location = new Point(307, 478);
             txtServiceCharges.Name = "txtServiceCharges";
             txtServiceCharges.Size = new Size(422, 43);
             txtServiceCharges.TabIndex = 54;
@@ -272,7 +276,7 @@
             // txtAdditionalCharges
             // 
             txtAdditionalCharges.Font = new Font("Segoe UI", 16.2F);
-            txtAdditionalCharges.Location = new Point(280, 540);
+            txtAdditionalCharges.Location = new Point(307, 540);
             txtAdditionalCharges.Name = "txtAdditionalCharges";
             txtAdditionalCharges.Size = new Size(422, 43);
             txtAdditionalCharges.TabIndex = 53;
@@ -280,7 +284,7 @@
             // txtRoomCharges
             // 
             txtRoomCharges.Font = new Font("Segoe UI", 16.2F);
-            txtRoomCharges.Location = new Point(280, 416);
+            txtRoomCharges.Location = new Point(307, 416);
             txtRoomCharges.Name = "txtRoomCharges";
             txtRoomCharges.Size = new Size(422, 43);
             txtRoomCharges.TabIndex = 52;
@@ -288,7 +292,7 @@
             // txtNumberOfNights
             // 
             txtNumberOfNights.Font = new Font("Segoe UI", 16.2F);
-            txtNumberOfNights.Location = new Point(280, 351);
+            txtNumberOfNights.Location = new Point(307, 351);
             txtNumberOfNights.Name = "txtNumberOfNights";
             txtNumberOfNights.Size = new Size(422, 43);
             txtNumberOfNights.TabIndex = 51;
@@ -296,7 +300,7 @@
             // txtRoomRate
             // 
             txtRoomRate.Font = new Font("Segoe UI", 16.2F);
-            txtRoomRate.Location = new Point(280, 270);
+            txtRoomRate.Location = new Point(307, 270);
             txtRoomRate.Name = "txtRoomRate";
             txtRoomRate.Size = new Size(422, 43);
             txtRoomRate.TabIndex = 50;
@@ -304,7 +308,7 @@
             // txtRoom
             // 
             txtRoom.Font = new Font("Segoe UI", 16.2F);
-            txtRoom.Location = new Point(280, 208);
+            txtRoom.Location = new Point(307, 208);
             txtRoom.Name = "txtRoom";
             txtRoom.Size = new Size(422, 43);
             txtRoom.TabIndex = 49;
@@ -312,7 +316,7 @@
             // txtGuests
             // 
             txtGuests.Font = new Font("Segoe UI", 16.2F);
-            txtGuests.Location = new Point(280, 148);
+            txtGuests.Location = new Point(307, 148);
             txtGuests.Name = "txtGuests";
             txtGuests.Size = new Size(422, 43);
             txtGuests.TabIndex = 48;
@@ -320,7 +324,7 @@
             // txtTotalBill
             // 
             txtTotalBill.Font = new Font("Segoe UI", 16.2F);
-            txtTotalBill.Location = new Point(280, 603);
+            txtTotalBill.Location = new Point(307, 603);
             txtTotalBill.Name = "txtTotalBill";
             txtTotalBill.Size = new Size(422, 43);
             txtTotalBill.TabIndex = 47;
@@ -328,7 +332,7 @@
             // txtRemainingBalance
             // 
             txtRemainingBalance.Font = new Font("Segoe UI", 16.2F);
-            txtRemainingBalance.Location = new Point(280, 732);
+            txtRemainingBalance.Location = new Point(307, 732);
             txtRemainingBalance.Name = "txtRemainingBalance";
             txtRemainingBalance.Size = new Size(422, 43);
             txtRemainingBalance.TabIndex = 46;
@@ -336,7 +340,7 @@
             // txtAmountPaid
             // 
             txtAmountPaid.Font = new Font("Segoe UI", 16.2F);
-            txtAmountPaid.Location = new Point(280, 672);
+            txtAmountPaid.Location = new Point(307, 672);
             txtAmountPaid.Name = "txtAmountPaid";
             txtAmountPaid.Size = new Size(422, 43);
             txtAmountPaid.TabIndex = 45;
@@ -345,7 +349,7 @@
             // 
             label12.AutoSize = true;
             label12.Font = new Font("Segoe UI", 16.2F);
-            label12.Location = new Point(141, 208);
+            label12.Location = new Point(170, 208);
             label12.Name = "label12";
             label12.Size = new Size(118, 38);
             label12.TabIndex = 36;
@@ -355,7 +359,7 @@
             // 
             label11.AutoSize = true;
             label11.Font = new Font("Segoe UI", 16.2F);
-            label11.Location = new Point(55, 270);
+            label11.Location = new Point(84, 270);
             label11.Name = "label11";
             label11.Size = new Size(204, 38);
             label11.TabIndex = 35;
@@ -365,7 +369,7 @@
             // 
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI", 16.2F);
-            label10.Location = new Point(154, 346);
+            label10.Location = new Point(186, 346);
             label10.Name = "label10";
             label10.Size = new Size(104, 38);
             label10.TabIndex = 34;
@@ -375,7 +379,7 @@
             // 
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI", 16.2F);
-            label9.Location = new Point(56, 412);
+            label9.Location = new Point(90, 412);
             label9.Name = "label9";
             label9.Size = new Size(203, 38);
             label9.TabIndex = 33;
@@ -385,17 +389,17 @@
             // 
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 16.2F);
-            label8.Location = new Point(76, 478);
+            label8.Location = new Point(36, 478);
             label8.Name = "label8";
-            label8.Size = new Size(196, 38);
+            label8.Size = new Size(263, 38);
             label8.TabIndex = 32;
-            label8.Text = "Early/Late Fee:";
+            label8.Text = "Late Check Out Fee:";
             // 
             // label7
             // 
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 16.2F);
-            label7.Location = new Point(15, 543);
+            label7.Location = new Point(41, 543);
             label7.Name = "label7";
             label7.Size = new Size(257, 38);
             label7.TabIndex = 31;
@@ -405,7 +409,7 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.Location = new Point(120, 606);
+            label6.Location = new Point(158, 606);
             label6.Name = "label6";
             label6.Size = new Size(139, 38);
             label6.TabIndex = 30;
@@ -415,7 +419,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 16.2F);
-            label3.Location = new Point(77, 670);
+            label3.Location = new Point(112, 670);
             label3.Name = "label3";
             label3.Size = new Size(182, 38);
             label3.TabIndex = 29;
@@ -425,7 +429,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(132, 729);
+            label2.Location = new Point(166, 729);
             label2.Name = "label2";
             label2.Size = new Size(126, 38);
             label2.TabIndex = 28;
@@ -435,7 +439,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 16.2F);
-            label4.Location = new Point(165, 148);
+            label4.Location = new Point(193, 148);
             label4.Name = "label4";
             label4.Size = new Size(94, 38);
             label4.TabIndex = 27;
@@ -583,6 +587,23 @@
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
             // 
+            // lblReference
+            // 
+            lblReference.AutoSize = true;
+            lblReference.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblReference.Location = new Point(758, 533);
+            lblReference.Name = "lblReference";
+            lblReference.Size = new Size(200, 38);
+            lblReference.TabIndex = 70;
+            lblReference.Text = "Cash Received:";
+            // 
+            // txtReference
+            // 
+            txtReference.Location = new Point(960, 544);
+            txtReference.Name = "txtReference";
+            txtReference.Size = new Size(301, 27);
+            txtReference.TabIndex = 71;
+            // 
             // BillingPayment
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -659,6 +680,8 @@
         private Label label15;
         private Button btnProcessPayment;
         private Label lblSelected;
+        private TextBox txtReference;
+        private Label lblReference;
     }
     }
      

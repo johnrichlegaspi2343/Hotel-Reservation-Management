@@ -63,7 +63,6 @@ namespace HotelReservation
             cmbGender.Items.Clear();
             cmbGender.Items.Add("Male");
             cmbGender.Items.Add("Female");
-            cmbGender.Items.Add("Other");
 
             // Valid ID types galing sa HotelPolicy
             cmbIdType.DropDownStyle = ComboBoxStyle.DropDownList;

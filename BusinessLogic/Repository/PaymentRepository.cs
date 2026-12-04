@@ -32,6 +32,15 @@ namespace BusinessLogic.Repository
             }
         }
 
+        // TRUE kung nagamit na ang parehong bangko at Reference No. (bawal ulitin)
+        public bool ReferenceExists(string paymentMethod)
+        {
+            using (var db = new AppDBContext())
+            {
+                return db.Payments.Any(p => p.PaymentMethod == paymentMethod);
+            }
+        }
+
         public void AddPayment(Payment payment)
         {
             using (var db = new AppDBContext())
